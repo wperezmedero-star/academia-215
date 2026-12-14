@@ -1,11 +1,7 @@
-// Mejora del Simulacro Oficial 2-15
-// Fusiona Academia + Modo Trampa, elimina duplicados, reduce la repetición
-// inmediata y muestra el rendimiento en vivo durante el simulacro.
-(function(){
+(function () {
   'use strict';
-
   const PK_BASE_SCRIPTS = [
-    'pk-synonyms.js','pk-traps.js','pk-blueprint.js','pk-schema.js','pk-storage.js','pk-option-quality.js?v=20260812-1',
+    'pk-synonyms.js','pk-traps.js','pk-blueprint.js','pk-schema.js','pk-storage.js',
     'pk-data-underwriting.js','pk-data-life.js','pk-data-annuities.js','pk-data-health.js',
     'pk-data-retirement.js','pk-data-florida.js','pk-data-medicare.js','pk-data-ltc.js',
     'pk-data-general.js','pk-data-material-filtrado.js','pk-data-nivel1.js','pk-data-nivel2.js','pk-data-nivel3.js',
@@ -13,63 +9,53 @@
     'pk-data-campo.js','pk-data-killer-hmoppo.js','pk-data-killer-pilot.js','pk-data-sim128.js'
   ];
 
-  let pkLoadPromise = null;
+  const scripts = new Map();
+  let pkLoadPromise;
 
-  function loadScript(src){
-    return new Promise((resolve)=>{
-      const existing=[...document.scripts].find(s=>{
-        const value=s.getAttribute('src')||'';
-        return value===src || value.endsWith('/'+src);
-      });
-      if(existing){
-        if(existing.dataset.simLoaded==='yes' || existing.readyState==='complete') resolve();
-        else {
-          existing.addEventListener('load',resolve,{once:true});
-          existing.addEventListener('error',resolve,{once:true});
-          setTimeout(resolve,2500);
-        }
-        return;
-      }
-      const s=document.createElement('script');
-      s.src=src;
-      s.async=false;
-      s.dataset.simUpgrade=src;
-      s.onload=()=>{s.dataset.simLoaded='yes';resolve();};
-      s.onerror=()=>{console.warn('No se pudo cargar',src);resolve();};
-      document.head.appendChild(s);
-    });
+  function loadScript(src) {
+    if (!scripts.has(src)) {
+      const script = document.createElement("script");
+      script.src = src;
+      // Descarga en paralelo y ejecuta en el orden de inserción.
+      script.async = false;
+      scripts.set(src, new Promise((resolve, reject) => {
+        script.onload = resolve;
+        script.onerror = () => {
+          script.remove();
+          scripts.delete(src);
+          reject(new Error("No se pudo cargar " + src));
+        };
+        document.head.append(script);
+      }));
+    }
+    return scripts.get(src);
   }
 
-  function ensurePearsonBank(){
-    if(pkLoadPromise) return pkLoadPromise;
-    pkLoadPromise=(async()=>{
-      for(const src of PK_BASE_SCRIPTS) await loadScript(src);
+  async function buildBank() {
+    await Promise.all([...PK_BASE_SCRIPTS, "pk-approved-sources.js"].map(loadScript));
+    const sources = window.PK_APPROVED_SOURCE_INDEX.sources;
+    await Promise.all(sources.map(source => loadScript(source.path)));
+    await loadScript("pk-approved-registry.js");
+    await loadScript("pk-loader-runtime.js?v=20260810-2");
+    const status = window.PK_LOADER_STATUS;
+    if (!window.PK_CONCEPTOS_FULL?.length || !sources.length || status?.loadedSources !== sources.length) {
+      throw new Error("Banco de preguntas incompleto");
+    }
+  }
 
-      // El cargador original usa document.write y solo funciona mientras el HTML
-      // se está construyendo. En Academia se carga después, así que aquí cargamos
-      // explícitamente el manifiesto, sus fuentes aprobadas, el registro y el runtime.
-      await loadScript('pk-approved-sources.js');
-      const approvedSources=(window.PK_APPROVED_SOURCE_INDEX &&
-        Array.isArray(window.PK_APPROVED_SOURCE_INDEX.sources))
-        ? window.PK_APPROVED_SOURCE_INDEX.sources
-        : [];
-      for(const source of approvedSources){
-        if(source && source.path) await loadScript(source.path);
-      }
-      await loadScript('pk-approved-registry.js');
-      await loadScript('pk-loader-runtime.js?v=20260810-2');
-
-      if(!Array.isArray(window.PK_CONCEPTOS_FULL) || window.PK_CONCEPTOS_FULL.length===0){
-        console.error('No se pudo construir el banco completo de Modo Trampa.');
-      }
-    })();
+  function ensurePearsonBank() {
+    if (!pkLoadPromise) {
+      pkLoadPromise = buildBank().catch(error => {
+        pkLoadPromise = null;
+        throw error;
+      });
+    }
     return pkLoadPromise;
   }
 
-  // Contrato público para que los demás simulacros de la Academia esperen
-  // exactamente la misma carga verificada antes de construir sus bloques.
   window.ensurePearsonBank = ensurePearsonBank;
-  window.PK_BANK_READY = ensurePearsonBank();
+  Object.defineProperty(window, "PK_BANK_READY", { get: ensurePearsonBank });
+
 
   function normalizeText(value){
     return String(value||'')
@@ -218,160 +204,236 @@
     return mixed;
   }
 
-  function ensureLiveScorePanel(){
-    let panel=document.getElementById('sim-live-score');
-    if(panel) return panel;
-
-    panel=document.createElement('div');
-    panel.id='sim-live-score';
-    panel.style.cssText='display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0 10px;';
-    panel.innerHTML=
-      '<div><div>✅ <span id="sim-correct">0</span></div><div>Correctas</div></div>'+
-      '<div><div>❌ <span id="sim-incorrect">0</span></div><div>Incorrectas</div></div>'+
-      '<div><div>📝 <span id="sim-answered-live">0</span></div><div>Respondidas</div></div>'+
-      '<div><div>📊 <span id="sim-percent">0%</span></div><div>Rendimiento</div></div>';
-
-    const progress=document.querySelector('#simulacro-exam .prog');
-    if(progress && progress.parentNode) progress.parentNode.insertBefore(panel,progress);
-    return panel;
+  function ensureLiveScorePanel() {
+    element("sim-live-score").hidden = session.exam;
   }
 
-  function updateLiveScore(){
-    if(typeof simQs==='undefined' || typeof simAnswers==='undefined') return;
-    if(!ensureLiveScorePanel()) return;
+  const GRADED = 150;
+  const PRETEST = 15;
+  const DURATION = 165 * 60;
+  const element = id => document.getElementById(id);
+  let session;
+  let readyPool;
+  let timer;
+  let view = 0;
 
-    let answered=0, correct=0;
-    simAnswers.forEach((answer,i)=>{
-      if(answer===null || answer===undefined) return;
-      answered++;
-      if(simQs[i] && answer===simQs[i].a) correct++;
-    });
-    const incorrect=answered-correct;
-    const pct=answered ? Math.round((correct/answered)*100) : 0;
-    const pctColor=pct>=70?'#22c55e':pct>=60?'#f59e0b':'#ef4444';
+  document.addEventListener("academia:view", event => {
+    view++;
+    if (event.detail !== "simulacro-exam") {
+      clearInterval(timer);
+      session = null;
+    }
+  });
 
-    const setText=(id,value)=>{
-      const element=document.getElementById(id);
-      if(element) element.textContent=String(value);
+  window.prepareSimulation = async function () {
+    const status = element("sim-bank-status");
+    if (readyPool) return readyPool;
+    status.textContent = "Preparando preguntas…";
+    try {
+      await ensurePearsonBank();
+      if (!readyPool) {
+        const combined = uniqueQuestions([...academiaQuestions(), ...pearsonQuestions()]);
+        const pool = window.PK_OPTION_QUALITY.filter(combined, { tier: "exam" });
+        const count = window.QUESTION_ROTATION.dedupePrompts(combined).length;
+        if (window.QUESTION_ROTATION.dedupePrompts(pool).length < GRADED + PRETEST) {
+          throw new Error("Banco insuficiente");
+        }
+        readyPool = pool;
+        try { localStorage.setItem("sim215_last_pool_size", String(count)); } catch {}
+        status.textContent = count.toLocaleString("es-US") + " preguntas únicas en el banco combinado.";
+      }
+      return readyPool;
+    } catch (error) {
+      console.warn(error);
+      status.textContent = "No se pudo cargar el banco. Intenta de nuevo.";
+      return null;
+    }
+  };
+
+  window.launchSimulacro = async function () {
+    const button = document.querySelector('[onclick="launchSimulacro()"]');
+    if (button.disabled) return;
+    const request = view;
+    button.disabled = true;
+    button.textContent = "Preparando preguntas…";
+    const pool = await window.prepareSimulation();
+    button.disabled = false;
+    button.textContent = "Iniciar simulacro";
+    if (!pool || request !== view) return;
+    const exam = document.querySelector('input[name="format"]:checked').value === "exam";
+    const count = GRADED + (exam ? PRETEST : 0);
+    const questions = selectRotating(pool, count);
+    if (questions.length !== count) {
+      element("sim-bank-status").textContent = "No se pudo cargar el banco. Intenta de nuevo.";
+      return;
+    }
+    // Las preguntas piloto se intercalan al azar, sin marcarse durante el examen.
+    const pilots = new Set(shuffled(questions).slice(GRADED));
+    session = {
+      exam, questions, pilots, current: 0, answers: Array(count).fill(null),
+      deadline: Date.now() + DURATION * 1000,
     };
-    setText('sim-correct',correct);
-    setText('sim-incorrect',incorrect);
-    setText('sim-answered-live',answered);
-    setText('sim-answered',answered+' de '+simQs.length+' respondidas');
-    setText('sim-percent',pct+'%');
-
-    const percent=document.getElementById('sim-percent');
-    if(percent) percent.style.color=pctColor;
-  }
-
-  async function upgradedLaunchSimulacro(){
-    const startButton=document.querySelector('button[onclick="launchSimulacro()"]');
-    const originalText=startButton?startButton.innerHTML:'';
-    if(startButton){
-      startButton.disabled=true;
-      startButton.textContent='Preparando preguntas…';
-    }
-
-    await ensurePearsonBank();
-    const combined=uniqueQuestions([...academiaQuestions(),...pearsonQuestions()]);
-    const examReady=window.PK_OPTION_QUALITY
-      ? window.PK_OPTION_QUALITY.filter(combined,{tier:'exam'})
-      : combined;
-    const selected=selectRotating(examReady,150);
-
-    if(selected.length===0){
-      if(startButton){startButton.disabled=false;startButton.innerHTML=originalText;}
-      alert('No se pudo cargar el banco de preguntas. Recarga la página e inténtalo otra vez.');
-      return;
-    }
-
-    simQs=selected;
-    simAnswers=new Array(simQs.length).fill(null);
-    simCurrent=0;
-    simTimeLeft=165*60;
-    simRunning=true;
-
-    if(startButton){startButton.disabled=false;startButton.innerHTML=originalText;}
-    hide();
-    document.getElementById('simulacro-exam').classList.remove('hidden');
-    renderSimQ();
-    renderSimNav();
-    updateLiveScore();
-    startSimTimer();
-
-    console.info('Simulacro variable:',simQs.length,'seleccionadas de',examReady.length,
-      'preguntas con distractores de nivel examen; banco total:',combined.length+'.');
-  }
-
-  launchSimulacro=upgradedLaunchSimulacro;
-  window.launchSimulacro=upgradedLaunchSimulacro;
-
-  // Registra cada selección antes de volver a dibujar la interfaz.
-  // El marcador se actualiza en finally para que un fallo visual no pierda la respuesta.
-  simPick=function(i){
-    const question=simQs[simCurrent];
-    if(!question || !Number.isInteger(i) || i<0 || i>=question.o.length) return;
-    simAnswers[simCurrent]=i;
-    try{
-      renderSimQ();
-      renderSimNav();
-    }finally{
-      updateLiveScore();
-    }
+    showSection("simulacro-exam");
+    ensureLiveScorePanel();
+    document.querySelector(".navigator").open = false;
+    element("sim-nav").replaceChildren(...questions.map((question, index) => {
+      const item = document.createElement("button");
+      item.textContent = index + 1;
+      item.onclick = () => {
+        document.querySelector(".navigator").open = false;
+        navigate(index);
+      };
+      return item;
+    }));
+    renderQuestion();
+    updateScore();
+    updateTimer();
+    timer = setInterval(updateTimer, 1000);
   };
-  window.simPick=simPick;
 
-  // Si el usuario vuelve a una pregunta ya contestada, "Siguiente" lo lleva
-  // directamente a la próxima pendiente, en vez de recorrer otra vez las respondidas.
-  const originalSimNext=simNext;
-  simNext=function(){
-    const nextPending=simAnswers.findIndex((answer,index)=>
-      index>simCurrent && (answer===null || answer===undefined)
-    );
-    if(nextPending!==-1){
-      simCurrent=nextPending;
-      renderSimQ();
-      renderSimNav();
-      updateLiveScore();
-      return;
-    }
-    originalSimNext();
-    updateLiveScore();
+  function timeLeft() {
+    return Math.max(0, Math.ceil((session.deadline - Date.now()) / 1000));
+  }
+
+  function formatTime(seconds) {
+    return [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60]
+      .map(part => String(part).padStart(2, "0")).join(":");
+  }
+
+  function updateTimer() {
+    if (!session) return;
+    const seconds = timeLeft();
+    element("sim-timer").textContent = formatTime(seconds);
+    element("sim-timer").className = seconds <= 300 ? "fail" : seconds <= 1800 ? "warning" : "";
+    if (!seconds) finish(true);
+  }
+
+  function updateScore() {
+    const { answers, questions, exam } = session;
+    const answered = answers.filter(answer => answer !== null).length;
+    element("sim-answered").textContent = answered + " de " + questions.length + " respondidas";
+    element("sim-pbar").style.width = (100 * answered / questions.length) + "%";
+    if (exam) return;
+    const correct = answers.filter((answer, index) => answer === questions[index].a).length;
+    element("sim-correct").textContent = correct;
+    element("sim-incorrect").textContent = answered - correct;
+    element("sim-answered-live").textContent = answered;
+    element("sim-percent").textContent = (answered ? Math.round(100 * correct / answered) : 0) + "%";
+  }
+
+  function answerState(index) {
+    if (session.answers[index] === null) return "";
+    if (session.exam) return "selected";
+    return session.answers[index] === session.questions[index].a ? "correct" : "wrong";
+  }
+
+  function markAnswer() {
+    const { current, answers } = session;
+    const state = answerState(current);
+    element("sim-nav").children[current].className = state;
+    Array.from(element("sim-opts").children).forEach((button, index) => {
+      const selected = answers[current] === index;
+      button.className = "opt " + (selected ? state : "");
+      button.setAttribute("aria-pressed", String(selected));
+    });
+  }
+
+  function renderQuestion() {
+    const { questions, current } = session;
+    const question = questions[current];
+    element("sim-qnum").textContent = "Pregunta " + (current + 1) + " de " + questions.length;
+    element("sim-qtext").textContent = question.q;
+    element("sim-opts").replaceChildren(...question.o.map((option, index) => {
+      const button = document.createElement("button");
+      button.className = "opt";
+      button.dataset.letter = String.fromCharCode(65 + index);
+      button.textContent = option;
+      button.onclick = () => {
+        if (!timeLeft()) return finish(true);
+        session.answers[current] = index;
+        markAnswer();
+        updateScore();
+      };
+      return button;
+    }));
+    element("sim-nav").querySelector("[aria-current]")?.removeAttribute("aria-current");
+    element("sim-nav").children[current].setAttribute("aria-current", "step");
+    element("sim-prev").disabled = current === 0;
+    element("sim-next").textContent = current === questions.length - 1 ? "Terminar" : "Siguiente →";
+    markAnswer();
+  }
+
+  function navigate(index) {
+    if (!session || index < 0 || index >= session.questions.length) return;
+    session.current = index;
+    renderQuestion();
+    window.scrollTo(0, 0);
+    element("sim-qtext").focus({ preventScroll: true });
+  }
+
+  window.simPrev = () => navigate(session.current - 1);
+  window.simNext = function () {
+    if (session.current === session.questions.length - 1) return window.confirmEndSimulacro();
+    const pending = session.answers.findIndex((answer, i) => i > session.current && answer === null);
+    navigate(pending < 0 ? session.current + 1 : pending);
   };
-  window.simNext=simNext;
 
-  async function refreshBankStatus(){
-    await ensurePearsonBank();
-    const combined=uniqueQuestions([...academiaQuestions(),...pearsonQuestions()]);
-    const total=window.QUESTION_ROTATION
-      ? window.QUESTION_ROTATION.dedupePrompts(combined).length
-      : combined.length;
-    const examReady=window.PK_OPTION_QUALITY
-      ? window.PK_OPTION_QUALITY.filter(combined,{tier:'exam'}).length
-      : total;
-    try{ localStorage.setItem('sim215_last_pool_size',String(total)); }catch(e){}
-    const menu=document.getElementById('simulacro-menu');
-    if(!menu) return total;
-    let badge=document.getElementById('sim-bank-status');
-    if(!badge){
-      badge=document.createElement('div');
-      badge.id='sim-bank-status';
-      badge.className='box';
-      badge.style.cssText='margin-top:14px;border-color:#22c55e;color:#d1fae5;font-weight:800';
-      const row=menu.querySelector('.row');
-      if(row) row.insertAdjacentElement('beforebegin',badge);
-      else menu.appendChild(badge);
+  window.confirmEndSimulacro = function () {
+    if (!session) return;
+    const left = session.answers.filter(answer => answer === null).length;
+    const warning = left ? translateUI("Preguntas pendientes") + " (" + left + "). " : "";
+    if (confirm(warning + translateUI("¿Entregar el simulacro?"))) finish(!timeLeft());
+  };
+
+  function finish(timedOut) {
+    if (!session) return;
+    clearInterval(timer);
+    const { questions, answers, pilots, exam } = session;
+    const lessonStats = {};
+    const mistakes = [];
+    const timeStr = formatTime(DURATION - timeLeft());
+    let correct = 0;
+    questions.forEach((question, index) => {
+      if (pilots.has(question)) return;
+      const group = lessonStats[question.lessonId] ??= { title: question.lessonTitle, correct: 0, total: 0 };
+      group.total++;
+      if (answers[index] === question.a) {
+        correct++;
+        group.correct++;
+      } else {
+        mistakes.push(question);
+      }
+    });
+    const pct = Math.round(correct * 100 / GRADED);
+    const passed = correct >= GRADED * 0.7;
+    saveAcademiaAttempt("sim215", {
+      date: new Date().toLocaleDateString("es"), pct, correct, total: GRADED, passed, timeStr, timedOut,
+      lessonStats, mode: exam ? "exam" : "practice", presented: questions.length,
+    }, 20);
+    showSection("simulacro-result");
+    element("sim-score-big").textContent = pct + "%";
+    element("sim-score-big").className = passed ? "success" : "fail";
+    element("sim-verdict").textContent = passed ? "Aprobado" : "Por debajo del 70%";
+    element("sim-stats-grid").textContent = correct + " / " + GRADED + " · " + timeStr;
+    if (timedOut || exam) {
+      const note = document.createElement("small");
+      note.textContent = timedOut ? "Tiempo agotado" : "Las 15 preguntas de prueba se excluyeron de la nota.";
+      element("sim-stats-grid").append(note);
     }
-    badge.textContent='✅ Banco verificado: '+total.toLocaleString('es-US')+
-      ' preguntas únicas · '+examReady.toLocaleString('es-US')+' con distractores de nivel examen';
-    return total;
+    const review = element("review-sim");
+    review.hidden = !mistakes.length;
+    review.onclick = () => startQuiz(mistakes, "Repaso del simulacro");
+    const groups = Object.values(lessonStats).sort((a,b) => a.correct / a.total - b.correct / b.total);
+    element("sim-breakdown").replaceChildren(...groups.map(group => {
+      const row = document.createElement("div");
+      const label = document.createElement("span");
+      label.textContent = group.title.replace(/^L\d+: /, "");
+      const score = document.createElement("b");
+      const percent = Math.round(100 * group.correct / group.total);
+      score.textContent = group.correct + "/" + group.total + " · " + percent + "%";
+      score.className = percent >= 70 ? "success" : "fail";
+      row.append(label, score);
+      return row;
+    }));
   }
-
-  async function initializeBank(){
-    try{ await refreshBankStatus(); }
-    catch(err){ console.warn('No se pudo verificar el tamaño del banco:',err); }
-  }
-
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',initializeBank,{once:true});
-  else initializeBank();
 })();

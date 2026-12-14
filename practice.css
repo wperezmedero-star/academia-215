@@ -1,0 +1,86 @@
+/* Páginas de entrenamiento especializado */
+@font-face {
+  font-family: "DM Sans";
+  src: url("fonts/dm-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+:root {
+  --bg: #0e1424;
+  --card: #1b263e;
+  --surface: #171f33;
+  --border: #32415d;
+  --accent: #91aaff;
+  --muted: #b3bed4;
+  --text: #f1f5ff;
+  --pk-muted: #b3bed4;
+  --pk-ink: var(--text);
+  --pk-glass: #171f33;
+  --pk-cyan: #b2c5ff;
+}
+html,body {background: var(--bg)}
+body,button {font-family: "DM Sans",system-ui,sans-serif}
+body::before,#home .brand::before,#home .brand::after,[hidden],#splash[hidden] {display: none}
+button {cursor: pointer; color: inherit}
+a:focus-visible,button:focus-visible,[role="checkbox"]:focus-visible {outline: 3px solid #8abfff; outline-offset: 3px}
+.practice-head {margin: 0 auto; width: min(94%,1120px); display: flex; align-items: center; gap: 16px; padding: 15px 0}
+.practice-head a {font-size: 1rem; font-weight: 720; color: white; text-decoration: none; margin-right: auto}
+.practice-head > button {font-size: .85rem; background: transparent; color: var(--muted); border: 0}
+.practice-head .academia-language-switcher {border-radius: 13px; background: var(--surface); border-color: var(--border)}
+.practice-head .academia-language-switcher button {font-family: inherit; border-radius: 9px}
+.practice-head .academia-language-switcher button.is-active {color: white; background: #4055e4; box-shadow: none}
+#start-screen {margin: 12px auto 36px; width: min(100%,780px)}
+#start-screen h1,#home .brand h1 {
+  font-weight: 760; font-size: clamp(1.9rem,5vw,2.7rem); letter-spacing: -.045em;
+  color: white; background: none; -webkit-text-fill-color: white;
+}
+#start-screen > p {margin: 10px auto 22px; color: var(--muted); font-size: 1rem}
+#start-screen .mode-card,#start-screen .sec-card,#question-card,.option,.mode-btn,.glossary,.difficulty-note {
+  border-radius: 17px; font-family: inherit; text-align: left;
+}
+#start-screen .mode-card {text-align: center}
+#start-screen .mode-card.selected,#start-screen .sec-card.selected,.option.selected:not(.wrong,.correct) {
+  border-color: var(--accent); background: #202e53;
+}
+#start-screen .mode-card p {margin: 8px 0 0; font-size: .9rem}
+#start-screen .mode-btn,#start-screen .btn-primary,.btn-primary {color: white; background: #4055e4; text-align: center; border-radius: 14px}
+#start-screen .mode-btn {flex: 1; border: 0}
+#start-screen .mode-btn small {color: #e7edff}
+#start-screen .sec-card h3 {font-size: .98rem}
+#start-screen .sec-pct {color: var(--accent)}
+#start-screen .sec-card p {font-size: .85rem}
+#exam-screen header {gap: 10px; flex-wrap: wrap}
+#exam-screen .option {color: var(--text); text-align: left; font-size: 1rem}
+#exam-screen #question-card {font-weight: 650; font-size: 1.15rem}
+#home .brand {
+  min-height: 220px; display: flex; flex-direction: column; justify-content: center;
+  background: linear-gradient(90deg,#10194bca,transparent),url("miami.webp") center/cover; border-radius: 22px;
+}
+#home .brand {align-items: flex-start; text-align: left !important}
+#home .brand h1 {align-self: flex-start; margin-top: 0 !important}
+#home .brand p {color: white !important; max-width: 54%; line-height: 1.5; text-shadow: 0 1px 6px #111948}
+#pk-runtime-bank-status {grid-column: 1/-1}
+#stats-panel #pk-bank-open {position: static; font: 650 .9rem "DM Sans",sans-serif; color: white; background: #4055e4; border: 0; border-radius: 13px; width: 100%; margin-top: 12px; padding: 12px; box-shadow: none}
+#home .card,.pk-sidebar {border-radius: 20px; box-shadow: none; background: var(--surface) !important; border-color: var(--border) !important}
+#home .card h2 {color: var(--text) !important; letter-spacing: -.02em}
+#home .card .btn {background: #29395b !important; color: white !important; box-shadow: none; border-radius: 13px; text-shadow: none}
+#home .card .btn:hover {background: #4055dc !important}
+#home #pk-retos .retos-grid {grid-template-columns: repeat(auto-fit,minmax(130px,1fr)) !important}
+#home #pk-retos .reto-btn {min-height: 108px !important}
+.wrap:has(#home.hidden) .pk-sidebar {display: none}
+.wrap:has(#home.hidden) {display: block}
+@media(max-width: 600px) {
+  .practice-head {gap: 8px}
+  .practice-head a {font-size: .88rem}
+  .practice-head > button {font-size: .74rem}
+  .practice-head .academia-language-switcher button {min-width: 30px; padding-inline: 6px}
+  .wrap {padding-top: 0}
+  #home .brand {min-height: 192px; padding: 22px !important}
+  #home .brand p {max-width: 68%; font-size: .9rem}
+  #start-screen .mode-grid {grid-template-columns: 1fr}
+  #exam-screen header .logo {display: none}
+  #exam-screen main {padding-bottom: 118px}
+}
+@media(prefers-reduced-motion: reduce) {
+  * {animation: none !important; transition: none !important}
+}

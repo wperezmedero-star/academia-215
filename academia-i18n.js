@@ -9,6 +9,181 @@
   let translationRun=Promise.resolve();
   try{translationCache=JSON.parse(localStorage.getItem(CACHE_KEY)||"{}")}catch(_){translationCache={}}
   const EN={
+    "10 min · Lee la explicación de la lección.":"10 min · Read the lesson.",
+    "10 min · Analiza los ejemplos y piensa en un caso similar.":"10 min · Study the examples and think of a similar case.",
+    "10 min · Practica con las tarjetas.":"10 min · Practice with flashcards.",
+    "10 min · Responde preguntas del tema.":"10 min · Answer questions about the topic.",
+    "5 min · Revisa los errores y anota lo que debes repasar.":"5 min · Review mistakes and note what to revisit.",
+    "Busca al menos 105 aciertos en las 150 preguntas puntuables. El simulacro completo incluye otras 15 de prueba y dura 2 h 45 min.":"Aim for at least 105 correct out of 150 scored questions. The full mock exam includes 15 extra unscored questions and lasts 2 h 45 min.",
+    "Vuelve mañana y en tres días. Intenta explicar cada concepto de memoria antes de consultar la respuesta.":"Come back tomorrow and again in three days. Explain each concept from memory before checking the answer.",
+    "Siguiente pregunta":"Next question","Volver al inicio":"Back to home","Repetir bloque":"Try again",
+    "← Inicio":"← Home","Ver resultado":"View results","¡Correcto!":"Correct!","Incorrecto":"Incorrect",
+    "Entrenamiento completado":"Challenge complete","Revisión de errores":"Review mistakes",
+    "Inicio": "Home",
+    "Lecciones": "Lessons",
+    "Práctica": "Practice",
+    "Simulacro": "Mock exam",
+    "Progreso": "Progress",
+    "Mi progreso": "My progress",
+    "Navegación principal": "Main navigation",
+    "Licencia 2-15": "2-15 License",
+    "Vida, salud y anualidades": "Life, health and annuities",
+    "Empezar a estudiar": "Start studying",
+    "Mi plan": "My plan",
+    "Ver detalle": "View details",
+    "Lecciones completadas": "Lessons completed",
+    "Mejor nota": "Best score",
+    "Simulacros": "Mock exams",
+    "Práctica rápida": "Quick practice",
+    "Retos por tema": "Topic challenges",
+    "Examen mixto": "Mixed quiz",
+    "165 preguntas · 2 h 45": "165 questions · 2 h 45",
+    "Modo Trampa": "Trap Mode",
+    "Preguntas difíciles": "Difficult questions",
+    "Tarjetas": "Flashcards",
+    "Repaso de memoria": "Memory practice",
+    "Buscar lección": "Search lessons",
+    "Filtrar lecciones": "Filter lessons",
+    "Todas": "All",
+    "Pendientes": "Pending",
+    "Completadas": "Completed",
+    "Pendiente": "Pending",
+    "En curso": "In progress",
+    "Completada": "Completed",
+    "No hay lecciones con estos filtros.": "No lessons match these filters.",
+    "Términos": "Terms",
+    "Conceptos": "Concepts",
+    "Vocabulario": "Vocabulary",
+    "Regulación": "Regulations",
+    "Estatutos de Florida": "Florida statutes",
+    "Refuerzo de debilidades": "Work on weak areas",
+    "Examen avanzado": "Advanced exam",
+    "Tarjetas por lección": "Flashcards by lesson",
+    "Cerrar": "Close",
+    "Introducción": "Introduction",
+    "Rutina diaria": "Daily routine",
+    "Objetivo del simulacro": "Mock exam goal",
+    "Repaso espaciado": "Spaced review",
+    "Ir a mi lección": "Go to my lesson",
+    "← Lecciones": "← Lessons",
+    "Quiz completo": "Full quiz",
+    "Solo difíciles": "Difficult only",
+    "Escuchar": "Listen",
+    "Detener": "Stop",
+    "Explicación": "Explanation",
+    "Ejemplos": "Examples",
+    "Memoria": "Memory",
+    "Trampas": "Traps",
+    "Ejemplos de la vida real": "Real-life examples",
+    "Frases para recordar": "Phrases to remember",
+    "Vocabulario clave": "Key vocabulary",
+    "Trampas del examen": "Exam traps",
+    "Siguiente lección →": "Next lesson →",
+    "Marcar como pendiente": "Mark as pending",
+    "Marcar como completada": "Mark as complete",
+    "Repasar lecciones": "Review lessons",
+    "Tarjetas de memoria": "Flashcards",
+    "Toca para volver": "Tap to flip back",
+    "Repasar errores": "Review mistakes",
+    "Historial de simulacros": "Mock exam history",
+    "Ver lecciones": "View lessons",
+    "Historial de quizzes": "Quiz history",
+    "Borrar historial de quizzes": "Clear quiz history",
+    "Borrar historial de simulacros": "Clear mock exam history",
+    "Simulacro 2-15 Florida": "Florida 2-15 mock exam",
+    "Elige cómo quieres entrenar. Tienes 2 h 45 min en ambos modos.": "Choose your format. Both modes allow 2 hours and 45 minutes.",
+    "Formato del simulacro": "Mock exam format",
+    "Modo examen · 165 preguntas": "Exam mode · 165 questions",
+    "150 puntuables y 15 de prueba mezcladas. Verás los aciertos al terminar.": "150 scored questions and 15 unscored questions mixed in. See your results at the end.",
+    "Modo práctica · 150 preguntas": "Practice mode · 150 questions",
+    "Recibe corrección inmediata y sigue tu porcentaje en vivo.": "Get instant feedback and track your score as you go.",
+    "Cómo se calcula tu nota": "How scoring works",
+    "Necesitas 105 de 150 aciertos (70%). Puedes cambiar tus respuestas. Al agotarse el tiempo se entrega el simulacro y las preguntas puntuables pendientes cuentan como errores.": "You need 105 of 150 correct answers (70%). You can change responses. Time running out ends the exam. Unanswered scored questions count as incorrect.",
+    "Temario de Pearson VUE ↗": "Pearson VUE outline ↗",
+    "Guía del candidato ↗": "Candidate handbook ↗",
+    "Iniciar simulacro": "Start mock exam",
+    "Simulacro 2-15": "2-15 mock exam",
+    "Ver preguntas": "View questions",
+    "Resultado del simulacro": "Mock exam results",
+    "Nuevo simulacro": "New mock exam",
+    "Historial": "History",
+    "Resultados por tema": "Results by topic",
+    "Preparando preguntas…": "Preparing questions…",
+    "No se pudo cargar el banco. Intenta de nuevo.": "Could not load the questions. Try again.",
+    "Preguntas pendientes": "Unanswered questions",
+    "¿Entregar el simulacro?": "Submit your mock exam?",
+    "Aprobado": "Passed",
+    "Por debajo del 70%": "Below 70%",
+    "Tiempo agotado": "Time expired",
+    "Las 15 preguntas de prueba se excluyeron de la nota.": "The 15 unscored questions were excluded.",
+    "Repaso del simulacro": "Mock exam review",
+    "Promedio": "Average",
+    "Fecha": "Date",
+    "Resultado": "Score",
+    "Aciertos": "Correct",
+    "Tiempo": "Time",
+    "Modo": "Mode",
+    "Examen": "Exam",
+    "Preguntas": "Questions",
+    "Aún no hay simulacros completados.": "No completed mock exams yet.",
+    "Completa un quiz para ver tu primer resultado.": "Finish a quiz to see your first result.",
+    "¿Borrar el historial de quizzes?": "Clear quiz history?",
+    "¿Borrar el historial de simulacros?": "Clear mock exam history?",
+    "Academia 2-15 Florida · Preparación independiente": "Academia 2-15 Florida · Independent exam prep",
+    "Ver introducción": "View intro",
+    "Activar movimiento": "Enable motion",
+    "Pausar movimiento": "Pause motion",
+    "Modo oscuro": "Dark mode",
+    "Modo claro": "Light mode",
+    "Tema automático": "System theme",
+    "Aumentar texto": "Larger text",
+    "Tamaño de texto normal": "Normal text size",
+    "Excelente. Sigue practicando para mantener la memoria.": "Excellent. Keep practicing to retain what you learned.",
+    "Buen avance. Estás en zona de aprobación. Repasa lo que fallaste.": "Good progress. Review what you missed.",
+    "Todavía falta. Repite la explicación, los ejemplos y el quiz antes de avanzar.": "Review the lesson and examples before taking the quiz again.",
+    "Repaso de falladas": "Review missed questions",
+    "No se pudo guardar el progreso en este dispositivo.": "Could not save progress on this device.",
+    "Fundamentos del Seguro": "Insurance Fundamentals",
+    "L1: Fundamentos del Seguro": "L1: Insurance Fundamentals",
+    "La Ley y los Contratos": "Law and Contracts",
+    "L2: La Ley y los Contratos": "L2: Law and Contracts",
+    "Pólizas de Vida": "Life Insurance Policies",
+    "L3: Pólizas de Vida": "L3: Life Insurance Policies",
+    "Primas, Beneficiarios y Liquidación": "Premiums, Beneficiaries and Settlement",
+    "L4: Primas, Beneficiarios y Liquidación": "L4: Premiums, Beneficiaries and Settlement",
+    "Suscripción y Emisión": "Underwriting and Issuance",
+    "L5: Suscripción y Emisión": "L5: Underwriting and Issuance",
+    "Seguro de Vida de Grupo": "Group Life Insurance",
+    "L6: Seguro de Vida de Grupo": "L6: Group Life Insurance",
+    "Anualidades Fijas y Variables": "Fixed and Variable Annuities",
+    "L7: Anualidades Fijas y Variables": "L7: Fixed and Variable Annuities",
+    "Planes de Retiro": "Retirement Plans",
+    "L8: Planes de Retiro": "L8: Retirement Plans",
+    "Seguro Social": "Social Security",
+    "L9: Seguro Social": "L9: Social Security",
+    "Usos del Seguro de Vida": "Uses of Life Insurance",
+    "L10: Usos del Seguro de Vida": "L10: Uses of Life Insurance",
+    "Seguros de Salud y Accidentes": "Health and Accident Insurance",
+    "L11: Seguros de Salud y Accidentes": "L11: Health and Accident Insurance",
+    "Proveedores de Seguros de Salud": "Health Insurance Providers",
+    "L12: Proveedores de Seguros de Salud": "L12: Health Insurance Providers",
+    "Seguro de Gastos Médicos": "Medical Expense Insurance",
+    "L13: Seguro de Gastos Médicos": "L13: Medical Expense Insurance",
+    "Seguro de Ingresos por Discapacidad": "Disability Income Insurance",
+    "L14: Seguro de Ingresos por Discapacidad": "L14: Disability Income Insurance",
+    "Muerte Accidental y Desmembramiento (AD&D)": "Accidental Death and Dismemberment (AD&D)",
+    "L15: Muerte Accidental y Desmembramiento (AD&D)": "L15: Accidental Death and Dismemberment (AD&D)",
+    "Medicare Suplementario y Cuidado a Largo Plazo": "Medicare Supplements and Long-Term Care",
+    "L16: Medicare Suplementario y Cuidado a Largo Plazo": "L16: Medicare Supplements and Long-Term Care",
+    "Provisiones en Pólizas de Seguro de Salud": "Health Policy Provisions",
+    "L17: Provisiones en Pólizas de Seguro de Salud": "L17: Health Policy Provisions",
+    "Suscripción y Primas de Seguros de Salud": "Health Underwriting and Premiums",
+    "L18: Suscripción y Primas de Seguros de Salud": "L18: Health Underwriting and Premiums",
+    "Leyes y Regulaciones de Florida": "Florida Laws and Regulations",
+    "L19: Leyes y Regulaciones de Florida": "L19: Florida Laws and Regulations",
+    "Agentes Licenciados — Definiciones y Regulaciones": "Licensed Agents — Definitions and Regulations",
+    "L20: Agentes Licenciados — Definiciones y Regulaciones": "L20: Licensed Agents — Definitions and Regulations",
+
     "Preparación especializada · Florida Life, Health & Annuities":"Specialized preparation · Florida Life, Health & Annuities",
     "Características principales":"Main features","Comenzar examen mixto":"Start mixed exam","Abrir las 20 lecciones":"Open the 20 lessons","Abrir Modo Trampa completo":"Open the complete Trap Mode",
     "Abrir simulacro oficial de 150 preguntas":"Open the official-style 150-question mock exam","Ver mi progreso guardado":"View my saved progress",
@@ -39,16 +214,18 @@
     "Completa esta frase:":"Complete this sentence:","Toca para siguiente":"Tap for next","Toca para ver la respuesta":"Tap to see the answer"
   };
   const clean=s=>String(s||"").replace(/\s+/g," ").trim();
-  const language=()=>localStorage.getItem(KEY)==="en"?"en":"es";
+  let selected="es";
+  try { if(localStorage.getItem(KEY)==="en") selected="en"; } catch {}
+  const language=()=>selected;
   function t(text,lang){
     if(lang==="es")return text;
     const exact=EN[clean(text)];if(exact)return exact;
     if(translationCache[text])return translationCache[text];
-    return text.replace(/Pregunta (\d+) de (\d+)/g,"Question $1 of $2").replace(/Tarjeta (\d+) de (\d+)/g,"Card $1 of $2").replace(/(\d+) preguntas/g,"$1 questions").replace(/(\d+) términos/g,"$1 terms").replace(/(\d+) frases/g,"$1 memory phrases").replace(/Punto (\d+)/g,"Key point $1");
+    return text.replace(/Continuar lección (\d+)/g,"Resume lesson $1").replace(/(\d+) de (\d+) respondidas/g,"$1 of $2 answered").replace(/(\d+) de (\d+) correctas/g,"$1 of $2 correct").replace(/preguntas únicas en el banco combinado/g,"unique questions in the combined bank").replace(/Pregunta (\d+) de (\d+)/g,"Question $1 of $2").replace(/Tarjeta (\d+) de (\d+)/g,"Card $1 of $2").replace(/(\d+) preguntas/g,"$1 questions").replace(/(\d+) términos/g,"$1 terms").replace(/(\d+) frases/g,"$1 memory phrases").replace(/Punto (\d+)/g,"Key point $1");
   }
   function shouldTranslate(text){
     const value=clean(text);
-    if(!value||value.length<2||EN[value]||translationCache[text])return false;
+    if(t(text,"en")!==text||!value||value.length<2||EN[value]||translationCache[text])return false;
     if(/^[\d\s.,:%$·/—–-]+$/.test(value))return false;
     if(/^(ES|EN|FLORIDA|ACADEMIA|2[·-]15)$/.test(value))return false;
     return /[A-Za-zÁÉÍÓÚÜÑáéíóúüñ¿¡]/.test(value);
@@ -95,7 +272,7 @@
       const node=walker.currentNode,parent=node.parentElement;
       if(!parent||/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA)$/.test(parent.tagName))continue;
       // Study history, scores, dates and the learner's selected answers stay local.
-      if(parent.closest("#stats,#simulacro-history,#result,#simulacro-result,[data-i18n-private]"))continue;
+      if(parent.closest("#stats,#simulacro-history,#result,#simulacro-result,.training-review,#sim-bank-status,[data-i18n-private]"))continue;
       const original=node.__academiaOriginal||node.nodeValue;
       if(shouldTranslate(original)){nodes.push({node,original});if(!missing.includes(original))missing.push(original)}
     }
@@ -114,27 +291,51 @@
     nodes.forEach(node=>{
       const parent=node.parentElement;if(!parent||/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA)$/.test(parent.tagName)||!clean(node.nodeValue))return;
       if(!node.__academiaOriginal)node.__academiaOriginal=node.nodeValue;
-      node.nodeValue=lang==="es"?node.__academiaOriginal:t(node.__academiaOriginal,lang);
+      const next=t(node.__academiaOriginal,lang);
+      if(node.nodeValue!==next)node.nodeValue=next;
     });
-    scope.querySelectorAll("[aria-label],[title],[placeholder]").forEach(el=>{
+    [scope,...scope.querySelectorAll("[aria-label],[title],[placeholder]")].forEach(el=>{
       ["aria-label","title","placeholder"].forEach(attr=>{
         if(!el.hasAttribute(attr))return;const prop="__academiaOriginal_"+attr;
-        if(el[prop]===undefined)el[prop]=el.getAttribute(attr)||"";
-        el.setAttribute(attr,lang==="es"?el[prop]:t(el[prop],lang));
+        if(el[prop]===undefined||el.getAttribute(attr)!==el[prop+"_last"])el[prop]=el.getAttribute(attr)||"";
+        el[prop+"_last"]=t(el[prop],lang);
+        el.setAttribute(attr,el[prop+"_last"]);
       });
     });
   }
   function refresh(lang){document.querySelectorAll("[data-academia-language]").forEach(b=>{const on=b.dataset.academiaLanguage===lang;b.classList.toggle("is-active",on);b.setAttribute("aria-pressed",String(on))})}
-  function setLanguage(lang){lang=lang==="en"?"en":"es";localStorage.setItem(KEY,lang);document.documentElement.lang=lang;document.documentElement.dataset.language=lang;translate(document.body,lang);refresh(lang);if(lang==="en")translateMissing(document.body);document.dispatchEvent(new CustomEvent("academia:languagechange",{detail:{language:lang}}))}
+  function setLanguage(lang){lang=lang==="en"?"en":"es";selected=lang;try{localStorage.setItem(KEY,lang)}catch{}document.documentElement.lang=lang;document.documentElement.dataset.language=lang;translate(document.body,lang);refresh(lang);if(lang==="en")translateMissing(document.body);document.dispatchEvent(new CustomEvent("academia:languagechange",{detail:{language:lang}}))}
   function mount(){
     if(document.querySelector(".academia-language-switcher"))return;
-    const host=document.querySelector("header .nav,header,body");if(!host)return;
+    const host=document.querySelector(".practice-tools,header .nav")||document.querySelector("header")||document.body;if(!host)return;
     const box=document.createElement("div");box.className="academia-language-switcher"+(host===document.body?" is-floating":"");box.setAttribute("role","group");box.setAttribute("aria-label","Idioma / Language");box.innerHTML='<button type="button" data-academia-language="es">ES</button><button type="button" data-academia-language="en">EN</button>';
     box.addEventListener("click",e=>{const b=e.target.closest("[data-academia-language]");if(b)setLanguage(b.dataset.academiaLanguage)});host.appendChild(box);
   }
   function boot(){
-    mount();setLanguage(language());let pending=false;
-    new MutationObserver(ms=>{if(pending||!ms.some(m=>m.type==="childList"&&m.addedNodes.length))return;pending=true;requestAnimationFrame(()=>{pending=false;translate(document.body,language());refresh(language());if(language()==="en")translateMissing(document.body)})}).observe(document.body,{childList:true,subtree:true});
+    mount();
+    setLanguage(language());
+    // Procesar solo el contenido nuevo, sin recorrer los bancos al cambiar el reloj.
+    const pending = new Set();
+    let frame = 0;
+    new MutationObserver(records => {
+      if (language() !== "en") return;
+      for (const record of records) {
+        if (!record.addedNodes.length || record.target.matches("time,script,style,svg,head")) continue;
+        pending.add(record.target);
+      }
+      if (!pending.size || frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const roots = [...pending];
+        pending.clear();
+        if (language() !== "en") return;
+        roots.forEach(root => {
+          if (!root.isConnected || roots.some(other => other !== root && other.contains(root))) return;
+          translate(root,"en");
+          translateMissing(root);
+        });
+      });
+    }).observe(document.body,{childList:true,subtree:true});
   }
   global.ACADEMIA_I18N={getLanguage:language,setLanguage:setLanguage,t:text=>t(text,language()),dictionaries:{en:EN}};
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
