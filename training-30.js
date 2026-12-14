@@ -14,31 +14,26 @@
     terms: {
       title: "Términos",
       subtitle: "Definiciones, nombres técnicos y completar conceptos.",
-      icon: "T",
       tone: "blue",
     },
     concepts: {
       title: "Conceptos",
       subtitle: "Comprensión, aplicación y diferencias fundamentales.",
-      icon: "C",
       tone: "violet",
     },
     vocabulary: {
       title: "Vocabulario",
       subtitle: "Relaciona cada término del glosario con su definición.",
-      icon: "V",
       tone: "cyan",
     },
     regulation: {
       title: "Regulación",
       subtitle: "Leyes, licencias, prácticas y reglas de Florida.",
-      icon: "R",
       tone: "gold",
     },
     statutes: {
       title: "Estatutos de Florida",
       subtitle: "Preguntas concentradas de las leyes estatales del examen 2-15.",
-      icon: "FL",
       tone: "emerald",
     },
   };
@@ -288,18 +283,15 @@
   }
 
   function showOnlyTraining() {
-    document.querySelectorAll(".wrap > section").forEach(function (section) {
-      section.classList.add("hidden");
-    });
-    document.getElementById("training-30").classList.remove("hidden");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    showSection("training-30");
   }
 
   function startTimer() {
     stopTimer();
+    const deadline = Date.now() + session.remaining * 1000;
     timerId = window.setInterval(function () {
       if (!session) return;
-      session.remaining -= 1;
+      session.remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
       const clock = document.getElementById("training-clock");
       if (clock) {
         clock.textContent = formatTime(session.remaining);
@@ -326,6 +318,7 @@
       return;
     }
 
+    window.scrollTo(0, 0);
     const question = session.questions[session.index];
     const mode = MODES[session.mode];
     const stage = document.getElementById("training-stage");
@@ -411,8 +404,9 @@
   function finishTraining(expired) {
     if (!session) return;
     stopTimer();
+    window.scrollTo(0, 0);
     const completed = session.index;
-    const percent = completed ? Math.round((session.correct / completed) * 100) : 0;
+    const percent = Math.round((session.correct / TOTAL) * 100);
     const mode = MODES[session.mode];
     const mistakes = session.mistakes
       .map(function (mistake, index) {
@@ -452,21 +446,30 @@
       "</b> respondidas</span></div>" +
       (mistakes
         ? '<div class="training-review"><h4>Revisión de errores</h4>' + mistakes + "</div>"
-        : '<p class="training-perfect">¡Excelente! No tuviste respuestas incorrectas.</p>') +
+        : expired ? "" : '<p class="training-perfect">¡Excelente! No tuviste respuestas incorrectas.</p>') +
       '<div class="training-result-actions"><button type="button" data-training-retry>Repetir bloque</button><button type="button" data-training-home>Volver al inicio</button></div>';
 
     document.querySelector("[data-training-retry]").addEventListener("click", function () {
-      startTraining(session.mode);
+      startTraining(session.mode, this);
     });
     document.querySelector("[data-training-home]").addEventListener("click", returnHome);
   }
 
-  async function startTraining(mode) {
-    if (window.PK_BANK_READY && typeof window.PK_BANK_READY.then === "function") {
+  let request = 0;
+  async function startTraining(mode, button) {
+    const id = ++request;
+    button.disabled = true;
+    button.setAttribute("aria-busy", "true");
+    try {
       await window.PK_BANK_READY;
-    } else if (typeof window.ensurePearsonBank === "function") {
-      await window.ensurePearsonBank();
+    } catch {
+      if (id === request) alert(translateUI("No se pudo cargar el banco. Intenta de nuevo."));
+      return;
+    } finally {
+      button.disabled = false;
+      button.removeAttribute("aria-busy");
     }
+    if (id !== request) return;
     const questions = buildBank(mode);
     if (questions.length < TOTAL) {
       window.alert("No hay suficientes preguntas existentes para formar este bloque.");
@@ -506,16 +509,11 @@
   }
 
   function installTrainingModule() {
-    const home = document.getElementById("home");
     const wrap = document.querySelector(".wrap");
-    if (!home || !wrap || document.getElementById("training-launcher")) return;
-
-    const launcher = document.createElement("div");
-    launcher.id = "training-launcher";
-    launcher.className = "card training-launcher";
-    launcher.innerHTML =
-      '<div class="training-launcher-head"><div><span class="training-kicker">MODO TRAMPA INTEGRADO</span><h2>5 retos de 30 preguntas</h2><p>Banco completo de la Academia + Modo Trampa · sin repetir hasta recorrer cada categoría</p></div><span class="training-120">150</span></div><div class="training-mode-grid"></div>';
-    const grid = launcher.querySelector(".training-mode-grid");
+    const grid = document.getElementById("challenge-list");
+    grid.id = "training-launcher";
+    grid.className = "panel";
+    const icons = { terms: "file", concepts: "layers", vocabulary: "book", regulation: "scale", statutes: "building" };
     Object.keys(MODES).forEach(function (key) {
       const mode = MODES[key];
       const button = document.createElement("button");
@@ -523,20 +521,12 @@
       button.className = "training-mode-card";
       button.dataset.tone = mode.tone;
       button.innerHTML =
-        '<span class="training-mode-icon">' +
-        mode.icon +
-        "</span><span><strong>" +
-        mode.title +
-        "</strong><small>" +
-        mode.subtitle +
-        "</small></span><em>30</em>";
-      button.addEventListener("click", function () {
-        startTraining(key);
-      });
+        '<span class="tile">' + academyIcon(icons[key]) + '</span><span><b>' + mode.title +
+        '</b><small>30 preguntas · 36 min</small></span>' + academyIcon("chevron");
+      button.title = mode.subtitle;
+      button.addEventListener("click", () => startTraining(key, button));
       grid.appendChild(button);
     });
-    const lessonGrid = document.getElementById("grid");
-    home.insertBefore(launcher, lessonGrid || null);
 
     const section = document.createElement("section");
     section.id = "training-30";
@@ -546,14 +536,10 @@
     wrap.appendChild(section);
     section.querySelector(".training-exit").addEventListener("click", returnHome);
 
-    document.addEventListener(
-      "click",
-      function (event) {
-        const navigation = event.target.closest("header .nav button");
-        if (navigation && session) hideTraining();
-      },
-      true,
-    );
+    document.addEventListener("academia:view", event => {
+      request++;
+      if (event.detail !== "training-30" && session) hideTraining();
+    });
   }
 
   if (document.readyState === "loading") {

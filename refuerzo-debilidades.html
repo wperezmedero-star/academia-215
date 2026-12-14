@@ -97,38 +97,38 @@
   .history-note { font-size: 11.5px; color: var(--muted); text-align: center; margin-top: 18px; line-height: 1.6; }
 </style>
 <link rel="stylesheet" href="academia-i18n.css?v=20260901-1"/>
+<link rel="stylesheet" href="practice.css?v=20261214"/>
 </head>
 <body>
+<div class="practice-head">
+  <a href="index.html">← Academia 2-15</a>
+  <div class="practice-tools"></div>
+</div>
 
 <div id="start-screen">
   <div style="font-size:12px;color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;text-align:center;">Florida 2-15 · Refuerzo Dirigido</div>
-  <h1>Tus Áreas Débiles</h1>
-  <p class="lead">Basado en tu reporte de Pearson VUE del 16/06/2026 (56/70). Estas son las secciones donde más puntos perdiste. Elige cuáles practicar ahora.</p>
+  <h1>Refuerzo por tema</h1>
+  <p class="lead">Elige las áreas que quieras practicar. Podrás comparar tus resultados con tu última sesión en este dispositivo.</p>
 
   <div class="sec-card selected" data-s="2" onclick="toggleSec(this,2)">
     <div class="sec-check">✓</div>
     <div class="sec-body"><h3>Retiro y Otros Conceptos de Seguro</h3><p>IRA, 401(k), anualidades como vehículo de retiro, Seguro Social, planes calificados</p></div>
-    <div class="sec-pct r1">37%</div>
   </div>
   <div class="sec-card selected" data-s="1" onclick="toggleSec(this,1)">
     <div class="sec-check">✓</div>
     <div class="sec-body"><h3>Provisiones de Vida, Riders y Exclusiones</h3><p>Período de revisión gratuita, no decomiso, cláusulas adicionales, beneficiarios</p></div>
-    <div class="sec-pct r1">40%</div>
   </div>
   <div class="sec-card selected" data-s="3" onclick="toggleSec(this,3)">
     <div class="sec-check">✓</div>
     <div class="sec-body"><h3>Tipos de Pólizas de Salud</h3><p>HMO/PPO, HSA, ingreso por discapacidad, Cuidado a Largo Plazo, Medicare</p></div>
-    <div class="sec-pct r2">43%</div>
   </div>
   <div class="sec-card selected" data-s="4" onclick="toggleSec(this,4)">
     <div class="sec-check">✓</div>
     <div class="sec-body"><h3>Estatutos FL — Vida y Anualidades</h3><p>Reemplazo de pólizas, FLAHIGA, productos variables, prácticas indebidas</p></div>
-    <div class="sec-pct r2">46%</div>
   </div>
   <div class="sec-card selected" data-s="5" onclick="toggleSec(this,5)">
     <div class="sec-check">✓</div>
     <div class="sec-body"><h3>Tipos de Pólizas de Vida (Vida Ordinaria)</h3><p>Vida Ordinaria vs. Industrial vs. Colectiva, modalidades de vida entera, vida ajustable</p></div>
-    <div class="sec-pct r2">60%</div>
   </div>
 
   <details class="glossary">
@@ -144,11 +144,11 @@
   </details>
 
   <div class="mode-row">
-    <div class="mode-btn" onclick="startQuiz(15)">Sesión Rápida<small>15 preguntas</small></div>
-    <div class="mode-btn" onclick="startQuiz(999)">Sesión Completa<small>todas las disponibles</small></div>
+    <button class="mode-btn" onclick="startQuiz(15)">Sesión Rápida<small>15 preguntas</small></button>
+    <button class="mode-btn" onclick="startQuiz(999)">Sesión Completa<small>todas las disponibles</small></button>
   </div>
 
-  <div class="history-note" id="history-note"></div>
+  <div data-i18n-private class="history-note" id="history-note"></div>
 </div>
 
 <div id="exam-screen" style="display:none;">
@@ -187,7 +187,7 @@
     <div class="stat-box"><div class="num" id="res-time">-</div><div class="lbl">Prom./pregunta</div></div>
   </div>
   <div class="lesson-breakdown">
-    <h3>Tu sección débil original (línea blanca) vs. esta práctica</h3>
+    <h3>Resultados por tema · La línea indica tu sesión anterior</h3>
     <div id="breakdown-rows"></div>
   </div>
   <button class="btn btn-primary" onclick="location.reload()" style="width:100%;padding:16px;font-size:16px;">Nueva Sesión</button>
@@ -195,11 +195,11 @@
 
 <script>
 const SECTION_META = {
-  1: { name: "Provisiones de Vida, Riders y Exclusiones", baseline: 40 },
-  2: { name: "Retiro y Otros Conceptos de Seguro", baseline: 37 },
-  3: { name: "Tipos de Pólizas de Salud", baseline: 43 },
-  4: { name: "Estatutos FL — Vida y Anualidades", baseline: 46 },
-  5: { name: "Tipos de Pólizas de Vida (Vida Ordinaria)", baseline: 60 }
+  1: { name: "Provisiones de Vida, Riders y Exclusiones" },
+  2: { name: "Retiro y Otros Conceptos de Seguro" },
+  3: { name: "Tipos de Pólizas de Salud" },
+  4: { name: "Estatutos FL — Vida y Anualidades" },
+  5: { name: "Tipos de Pólizas de Vida (Vida Ordinaria)" }
 };
 
 const R = [
@@ -355,6 +355,7 @@ function startQuiz(limit) {
 }
 
 function renderQuestion() {
+  window.scrollTo(0, 0);
   const q = questions[current];
   document.getElementById('topic-badge').textContent = SECTION_META[q.s].name;
   document.getElementById('q-counter').textContent = 'Pregunta ' + (current + 1) + ' de ' + questions.length;
@@ -365,7 +366,7 @@ function renderQuestion() {
   opts.innerHTML = '';
   const letters = ['A','B','C','D'];
   q.a.forEach((text, i) => {
-    const div = document.createElement('div');
+    const div = document.createElement('button');
     div.className = 'option';
     div.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + text + '</span>';
     div.dataset.idx = i;
@@ -437,6 +438,7 @@ function finishExam() {
   clearInterval(qTimerInterval);
   document.getElementById('exam-screen').style.display = 'none';
   document.getElementById('results-screen').className = 'show';
+  window.scrollTo(0, 0);
 
   let correct = 0;
   const total = questions.length;
@@ -449,13 +451,13 @@ function finishExam() {
   });
 
   const pct = Math.round((correct / total) * 100);
-  const passed = pct >= 70;
+  const passed = correct / total >= .7;
 
   document.getElementById('result-pct').innerHTML = pct + '%';
   if (!passed) document.getElementById('result-circle').classList.add('fail');
   document.getElementById('result-title').textContent = passed ? '¡Excelente!' : 'Sigue Practicando';
   document.getElementById('result-sub').textContent = passed
-    ? 'Superaste el 70%. Estas eran tus secciones más débiles — ya no lo son tanto.'
+    ? 'Alcanzaste la meta del 70%. Revisa los temas en los que puedes mejorar.'
     : 'El mínimo del examen es 70%. Sigue repasando las secciones marcadas en rojo.';
 
   document.getElementById('res-correct').textContent = correct;
@@ -466,33 +468,61 @@ function finishExam() {
 
   const rows = document.getElementById('breakdown-rows');
   rows.innerHTML = '';
+  const previous = previousScores();
   Object.entries(bySection)
-    .sort((a,b) => SECTION_META[a[0]].baseline - SECTION_META[b[0]].baseline)
+    .sort((a,b) => a[1].correct/a[1].total - b[1].correct/b[1].total)
     .forEach(([sId, data]) => {
       const p = Math.round((data.correct / data.total) * 100);
-      const baseline = SECTION_META[sId].baseline;
+      const baseline = previous[sId];
       const delta = p - baseline;
-      const deltaHtml = delta === 0 ? '' :
+      const deltaHtml = !Number.isFinite(baseline) || delta === 0 ? '' :
         (delta > 0 ? '<span class="delta up">▲' + delta + '</span>' : '<span class="delta down">▼' + Math.abs(delta) + '</span>');
       const row = document.createElement('div');
       row.className = 'lb-row';
       row.innerHTML = '<span class="lb-label">' + SECTION_META[sId].name + '</span>' +
         '<div class="lb-bar-wrap"><div class="lb-bar ' + (p < 70 ? 'bad' : '') + '" style="width:' + p + '%"></div>' +
-        '<div class="lb-baseline" style="left:' + baseline + '%"></div></div>' +
+        (Number.isFinite(baseline) ? '<div class="lb-baseline" style="left:' + baseline + '%"></div>' : '') + '</div>' +
         '<span class="lb-pct">' + p + '%' + deltaHtml + '</span>';
       rows.appendChild(row);
     });
 
-  saveHistory(pct, correct, total);
+  const scores = Object.fromEntries(Object.entries(bySection).map(([id, data]) =>
+    [id, Math.round(100 * data.correct / data.total)]
+  ));
+  saveHistory(pct, correct, total, scores);
 }
 
 // ══════════════════════════════════════════════
 // HISTORIAL EN ESTE DISPOSITIVO
 // ══════════════════════════════════════════════
-function saveHistory(pct, correct, total) {
+function previousScores() {
+  try {
+    return JSON.parse(localStorage.getItem('refuerzo215') || '[]').at(-1)?.scores || {};
+  } catch { return {}; }
+}
+for (const card of document.querySelectorAll('.sec-card')) {
+  card.setAttribute("role", "checkbox");
+  card.tabIndex = 0;
+  card.setAttribute("aria-checked", "true");
+  card.addEventListener("keydown", event => {
+    if (event.key === " " || event.key === "Enter") {
+      event.preventDefault();
+      card.click();
+    }
+  });
+  card.addEventListener("click", () => card.setAttribute("aria-checked", String(card.classList.contains("selected"))));
+  const score = previousScores()[card.dataset.s];
+  if (Number.isFinite(score)) {
+    const value = document.createElement("span");
+    value.className = "sec-pct";
+    value.textContent = score + "%";
+    card.append(value);
+  }
+}
+function saveHistory(pct, correct, total, scores) {
   try {
     const h = JSON.parse(localStorage.getItem('refuerzo215') || '[]');
-    h.push({ d: new Date().toLocaleDateString('es'), pct, correct, total });
+    h.push({ d: new Date().toLocaleDateString('es'), pct, correct, total, scores });
     localStorage.setItem('refuerzo215', JSON.stringify(h.slice(-30)));
   } catch (e) {}
 }
@@ -509,6 +539,6 @@ function showHistoryNote() {
 }
 showHistoryNote();
 </script>
-<script src="academia-i18n.js?v=20260901-1"></script>
+<script src="academia-i18n.js?v=20261214"></script>
 </body>
 </html>

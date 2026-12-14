@@ -1,7 +1,5 @@
-/*
- * Academia 2-15 Florida — Modernización visual v1
- * Mejora tema, accesibilidad y presentación. No altera preguntas ni calificación.
- */
+// Preferencias de lectura, iconos y bienvenida opcional.
+let academyIcon;
 (function () {
   "use strict";
 
@@ -32,7 +30,14 @@
     building: '<path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6M8 10h.01M12 10h.01M16 10h.01"/>',
     calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/>',
     file: '<path d="M6 2h8l4 4v16H6z"/><path d="M14 2v5h5M9 13h6M9 17h6"/>',
-    brain: '<path d="M9.5 4.5A3 3 0 0 0 5 7a3 3 0 0 0-1 5.8A3.5 3.5 0 0 0 7.5 18H9"/><path d="M14.5 4.5A3 3 0 0 1 19 7a3 3 0 0 1 1 5.8 3.5 3.5 0 0 1-3.5 5.2H15M12 3v18M8 9h4M12 15h4"/>',
+    pin: '<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.6"/>',
+    right: '<path d="M4 12h16m-6-6 6 6-6 6"/>',
+    chevron: '<path d="m9 6 6 6-6 6"/>',
+    close: '<path d="M6 6l12 12M6 18 18 6"/>',
+    search: '<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>',
+    pause: '<path d="M8 5v14M16 5v14" stroke-width="3"/>',
+    play: '<path d="M6 4v16l14-8z"/>',
+    brain: '<path d="M12 6a3.5 3.5 0 0 0-7 0v1a4 4 0 0 0-2 6 4 4 0 0 0 2 6 3.6 3.6 0 0 0 7-1V6a3.5 3.5 0 0 1 7 0v1a4 4 0 0 1 2 6 4 4 0 0 1-2 6 3.6 3.6 0 0 1-7-1M5 7q0 2 2 2m12-2q0 2-2 2M8 14q4 0 4-4m4 4q-4 0-4-4"/>',
     layers: '<path d="m12 2 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/>',
     badge: '<circle cx="12" cy="9" r="6"/><path d="m8 14-2 8 6-3 6 3-2-8"/><path d="m9.5 9 1.6 1.6 3.4-3.4"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
@@ -40,11 +45,6 @@
     sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
     auto: '<path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 3v18M12 3a9 9 0 0 1 0 18"/>',
   };
-  const LESSON_ICONS = [
-    "shield", "scale", "heart", "file", "users", "coins", "building", "heart", "calendar", "file",
-    "brain", "layers", "badge", "clock", "shield", "chart", "users", "coins", "calendar", "badge",
-  ];
-
   function iconMarkup(name, className) {
     return (
       '<svg class="' + (className || "ui-icon") +
@@ -68,17 +68,6 @@
     } catch (error) {
       // La apariencia sigue funcionando aunque el navegador bloquee storage.
     }
-  }
-
-  function closeSplash(delay) {
-    const splash = document.getElementById("splash");
-    if (!splash) return;
-    window.setTimeout(function () {
-      splash.classList.add("ui-splash-exit");
-      window.setTimeout(function () {
-        splash.remove();
-      }, 650);
-    }, delay || 0);
   }
 
   function finishMotivationalTheme(result, error) {
@@ -107,7 +96,7 @@
         return response.text();
       })
       .then(function (encoded) {
-        if (safeGet(SOUND_KEY, "on") === "off") {
+        if (!document.getElementById("intro").open || safeGet(SOUND_KEY, "on") === "off") {
           throw new Error("Introducción silenciada");
         }
 
@@ -152,7 +141,7 @@
   }
 
   function installMotivationalSplash() {
-    const splash = document.getElementById("splash");
+    const splash = document.getElementById("intro");
     const card = splash && splash.querySelector(".splash-card");
     if (!splash || !card || card.dataset.uiReady) return;
     card.dataset.uiReady = "true";
@@ -201,7 +190,7 @@
       iconMarkup("zap", "ui-icon") +
       "<span>" + (muted ? "Entrar" : "Comenzar entrenamiento") + "</span></button>" +
       '<button type="button" class="ui-splash-sound" aria-pressed="' + String(muted) + '">' +
-      iconMarkup(muted ? "volume" : "volume", "ui-icon") +
+      iconMarkup("volume", "ui-icon") +
       "<span>" + (muted ? "Activar sonido" : "Silenciar") + "</span></button>";
 
     card.append(phrase, actions);
@@ -222,23 +211,21 @@
       if (card.classList.contains("ui-intro-running")) return;
       const soundOff = safeGet(SOUND_KEY, "on") === "off";
       if (soundOff) {
-        closeSplash(0);
+        splash.close();
         return;
       }
 
       card.classList.add("ui-intro-running");
       this.querySelector("span").textContent = "Preparando tu reto…";
       if (loader) loader.classList.remove("ui-waiting");
-      window.setTimeout(function () {
-        phrase.classList.add("ui-visible");
-      }, 5300);
+
 
       playMotivationalTheme()
         .then(function () {
-          closeSplash(180);
+          splash.close();
         })
         .catch(function () {
-          closeSplash(250);
+          splash.close();
         });
     });
   }
@@ -255,6 +242,8 @@
     root.dataset.theme = resolvedTheme(themeMode);
     root.dataset.themeMode = themeMode;
     root.dataset.fontSize = fontMode;
+    document.querySelector('meta[name="theme-color"]').content =
+      root.dataset.theme === "light" ? "#f5f7fc" : "#0e1424";
 
     const themeButton = document.getElementById("ui-theme-toggle");
     if (themeButton) {
@@ -282,124 +271,37 @@
     }
   }
 
-  function installControls() {
-    const nav = document.querySelector("header .nav");
-    if (!nav || document.getElementById("ui-theme-toggle")) return;
 
-    const controls = document.createElement("div");
-    controls.className = "ui-controls";
-    controls.setAttribute("aria-label", "Preferencias visuales");
-
-    const themeButton = document.createElement("button");
-    themeButton.id = "ui-theme-toggle";
-    themeButton.type = "button";
-    themeButton.className = "ui-control";
-    themeButton.addEventListener("click", function () {
-      const order = ["auto", "dark", "light"];
-      themeMode = order[(order.indexOf(themeMode) + 1) % order.length];
-      safeSet(THEME_KEY, themeMode);
-      applyPreferences();
-    });
-
-    const fontButton = document.createElement("button");
-    fontButton.id = "ui-font-toggle";
-    fontButton.type = "button";
-    fontButton.className = "ui-control";
-    fontButton.addEventListener("click", function () {
-      fontMode = fontMode === "large" ? "normal" : "large";
-      safeSet(FONT_KEY, fontMode);
-      applyPreferences();
-    });
-
-    controls.append(themeButton, fontButton);
-    nav.appendChild(controls);
-  }
-
-  function updateZenMode() {
-    const exam = document.getElementById("simulacro-exam");
-    document.body.classList.toggle(
-      "exam-zen",
-      Boolean(exam && !exam.classList.contains("hidden")),
-    );
-  }
-
-  function timerSeconds(text) {
-    const parts = String(text || "")
-      .trim()
-      .split(":")
-      .map(Number);
-    if (parts.some(Number.isNaN)) return null;
-    if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
-    if (parts.length === 2) return parts[0] * 60 + parts[1];
-    return null;
-  }
-
-  function updateTimerUrgency() {
-    const timer = document.getElementById("sim-timer");
-    if (!timer) return;
-    const seconds = timerSeconds(timer.textContent);
-    if (seconds === null) return;
-    timer.dataset.urgency = seconds <= 600 ? "red" : seconds <= 1800 ? "amber" : "green";
-  }
-
-  function installCompetencyRing() {
-    const panel = document.getElementById("sim-live-score");
-    if (!panel) return null;
-
-    let ring = panel.querySelector(".ui-competency-ring");
-    if (!ring) {
-      ring = document.createElement("div");
-      ring.className = "ui-competency-ring";
-      ring.setAttribute("role", "img");
-      ring.innerHTML = "<strong>0%</strong><small>Competencia</small>";
-      panel.prepend(ring);
-    }
-    return ring;
-  }
-
-  function updateCompetencyRing() {
-    const ring = installCompetencyRing();
-    const percent = document.getElementById("sim-percent");
-    if (!ring || !percent) return;
-
-    const value = Math.max(0, Math.min(100, Number.parseInt(percent.textContent, 10) || 0));
-    if (ring.dataset.value === String(value)) return;
-    ring.dataset.value = String(value);
-    ring.style.setProperty("--ui-score", String(value));
-    const label = ring.querySelector("strong");
-    if (label) label.textContent = value + "%";
-    ring.setAttribute("aria-label", "Anillo de competencia: " + value + " por ciento");
-  }
-
-  function installObservers() {
-    const exam = document.getElementById("simulacro-exam");
-    if (exam) {
-      new MutationObserver(updateZenMode).observe(exam, {
-        attributes: true,
-        attributeFilter: ["class"],
-      });
-    }
-
-    const timer = document.getElementById("sim-timer");
-    if (timer) {
-      new MutationObserver(updateTimerUrgency).observe(timer, {
-        childList: true,
-        characterData: true,
-        subtree: true,
-      });
-    }
-
-    const scorePanel = document.getElementById("sim-live-score");
-    if (scorePanel) {
-      new MutationObserver(function () {
-        queueMicrotask(updateCompetencyRing);
-      }).observe(scorePanel, {
-        childList: true,
-        subtree: true,
-      });
-    }
-  }
-
+  academyIcon = iconMarkup;
+  document.querySelectorAll("[data-icon]").forEach(slot => {
+    slot.innerHTML = iconMarkup(slot.dataset.icon);
+  });
+  const intro = document.getElementById("intro");
+  document.getElementById("play-intro").onclick = () => {
+    installMotivationalSplash();
+    intro.showModal();
+  };
+  intro.addEventListener("close", () => {
+    stopMotivationalTheme();
+    intro.querySelector(".splash-card").classList.remove("ui-intro-running");
+    intro.querySelector(".ui-splash-start span").textContent =
+      safeGet(SOUND_KEY, "on") === "off" ? "Entrar" : "Comenzar entrenamiento";
+  });
+  document.getElementById("ui-theme-toggle").onclick = () => {
+    const order = ["auto", "dark", "light"];
+    themeMode = order[(order.indexOf(themeMode) + 1) % order.length];
+    safeSet(THEME_KEY, themeMode);
+    applyPreferences();
+  };
+  document.getElementById("ui-font-toggle").onclick = () => {
+    fontMode = fontMode === "large" ? "normal" : "large";
+    safeSet(FONT_KEY, fontMode);
+    applyPreferences();
+  };
+  mediaLight.addEventListener?.("change", () => {
+    if (themeMode === "auto") applyPreferences();
+  });
+  applyPreferences();
   function installMicroHaptics() {
     document.addEventListener(
       "click",
@@ -412,172 +314,6 @@
     );
   }
 
-  function decorateLessons() {
-    const cards = document.querySelectorAll("#grid .lc");
-    cards.forEach(function (card, index) {
-      card.dataset.uiIndex = String(index + 1).padStart(2, "0");
-      card.style.setProperty("--ui-card-hue", String(188 + ((index * 17) % 112)));
-      if (!card.querySelector(".ui-lesson-icon")) {
-        const mark = document.createElement("span");
-        mark.className = "ui-lesson-icon";
-        mark.innerHTML = iconMarkup(LESSON_ICONS[index % LESSON_ICONS.length], "ui-icon");
-        card.prepend(mark);
-      }
-    });
-  }
 
-  function cleanIconLabel(text) {
-    return String(text || "")
-      .replace(/^[\s←🏠⚡📊🎯📋✏️🔥🃏🔊📚🛡️⏱️🧠🧩✨]+/u, "")
-      .trim();
-  }
-
-  function decorateVectorIcons() {
-    const actionIcons = [
-      ["training-launcher", "brain"],
-      ["startSimulacro", "target"],
-      ["startMixed", "zap"],
-      ["showStats", "chart"],
-      ["showPlan", "clipboard"],
-      ["startFC", "cards"],
-      ["speak", "volume"],
-      ["startLQ(true)", "flame"],
-      ["startLQ(false)", "pencil"],
-      ["goHome", "home"],
-    ];
-
-    document.querySelectorAll("button").forEach(function (button) {
-      if (button.querySelector(".ui-icon")) return;
-      const action = button.getAttribute("onclick") || "";
-      const match = actionIcons.find(function (entry) {
-        return action.includes(entry[0]);
-      });
-      if (!match) return;
-      const label = cleanIconLabel(button.textContent);
-      button.textContent = label;
-      button.insertAdjacentHTML("afterbegin", iconMarkup(match[1], "ui-icon"));
-      button.classList.add("ui-icon-button");
-    });
-
-    const title = document.querySelector("header h1");
-    if (title && !title.querySelector(".ui-icon")) {
-      title.textContent = cleanIconLabel(title.textContent);
-      title.insertAdjacentHTML("afterbegin", iconMarkup("book", "ui-icon"));
-    }
-
-    const splash = document.querySelector(".splash-icon");
-    if (splash) splash.innerHTML = iconMarkup("shield", "ui-icon ui-splash-vector");
-
-    document.querySelectorAll("#plan .box h4").forEach(function (heading, index) {
-      if (heading.querySelector(".ui-icon")) return;
-      const names = ["clock", "target", "brain"];
-      heading.textContent = cleanIconLabel(heading.textContent);
-      heading.insertAdjacentHTML("afterbegin", iconMarkup(names[index] || "badge", "ui-icon"));
-    });
-  }
-
-  function syncNavigation() {
-    const isVisible = function (id) {
-      const element = document.getElementById(id);
-      return Boolean(element && !element.classList.contains("hidden"));
-    };
-
-    let active = "home";
-    if (isVisible("stats")) active = "stats";
-    else if (
-      isVisible("simulacro-menu") ||
-      isVisible("simulacro-exam") ||
-      isVisible("simulacro-result") ||
-      isVisible("simulacro-history")
-    ) {
-      active = "simulacro";
-    } else if (isVisible("quiz")) {
-      active = "mixed";
-    }
-
-    document.querySelectorAll("header .nav > .btn").forEach(function (button) {
-      const action = button.getAttribute("onclick") || "";
-      const matches =
-        (active === "home" && action.trim() === "goHome()") ||
-        (active === "stats" && action.includes("showStats")) ||
-        (active === "simulacro" && action.includes("startSimulacro")) ||
-        (active === "mixed" && action.includes("startMixed"));
-      button.dataset.uiActive = matches ? "true" : "false";
-      if (matches) button.setAttribute("aria-current", "page");
-      else button.removeAttribute("aria-current");
-    });
-  }
-
-  function decorateResultRing() {
-    const score = document.getElementById("sim-score-big");
-    if (!score) return;
-    const value = Math.max(0, Math.min(100, Number.parseInt(score.textContent, 10) || 0));
-    score.style.setProperty("--ui-result-score", String(value));
-  }
-
-  function installUltraInterface() {
-    document.body.classList.add("ui-ultra");
-    decorateVectorIcons();
-    decorateLessons();
-    syncNavigation();
-    decorateResultRing();
-
-    const grid = document.getElementById("grid");
-    if (grid) {
-      new MutationObserver(decorateLessons).observe(grid, { childList: true });
-    }
-
-    const observedSections = [
-      "home",
-      "lesson",
-      "quiz",
-      "flash",
-      "result",
-      "stats",
-      "simulacro-menu",
-      "simulacro-exam",
-      "simulacro-result",
-      "simulacro-history",
-    ];
-    observedSections.forEach(function (id) {
-      const section = document.getElementById(id);
-      if (!section) return;
-      new MutationObserver(function () {
-        syncNavigation();
-        if (id === "simulacro-result") decorateResultRing();
-      }).observe(section, { attributes: true, attributeFilter: ["class"] });
-    });
-
-    const score = document.getElementById("sim-score-big");
-    if (score) {
-      new MutationObserver(decorateResultRing).observe(score, {
-        childList: true,
-        characterData: true,
-        subtree: true,
-      });
-    }
-  }
-
-  function init() {
-    installMotivationalSplash();
-    installUltraInterface();
-    installControls();
-    applyPreferences();
-    installCompetencyRing();
-    updateCompetencyRing();
-    updateTimerUrgency();
-    updateZenMode();
-    installObservers();
-    installMicroHaptics();
-  }
-
-  mediaLight.addEventListener?.("change", function () {
-    if (themeMode === "auto") applyPreferences();
-  });
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init, { once: true });
-  } else {
-    init();
-  }
+  installMicroHaptics();
 })();

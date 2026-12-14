@@ -1,236 +1,161 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8"/>
-<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPGRlZnM+CiAgICA8IS0tIEJhY2tncm91bmQgZ3JhZGllbnQgLSBkZWVwIG5hdnkgdG8gcm95YWwgYmx1ZSAtLT4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmdHcmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6IzBhMTYyOCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjUwJSIgc3R5bGU9InN0b3AtY29sb3I6IzBkMjE1OCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMwYTE2MjgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8IS0tIFNoaWVsZCBncmFkaWVudCAtLT4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic2hpZWxkR3JhZCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMxYTNhOGEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMGQyMTU4Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPCEtLSBHb2xkIGdyYWRpZW50IC0tPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnb2xkR3JhZCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojZmZkNzAwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTAlIiBzdHlsZT0ic3RvcC1jb2xvcjojZmZiODAwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6I2U2OTkwMCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDwhLS0gUmVkIGdyYWRpZW50IGZvciB0b3Agc2hpZWxkIGJhbmQgLS0+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InJlZEdyYWQiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6I2RjMjYyNiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiNiOTFjMWMiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8IS0tIEdsb3cgZmlsdGVyIC0tPgogICAgPGZpbHRlciBpZD0iZ2xvdyI+CiAgICAgIDxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjMiIHJlc3VsdD0iY29sb3JlZEJsdXIiLz4KICAgICAgPGZlTWVyZ2U+CiAgICAgICAgPGZlTWVyZ2VOb2RlIGluPSJjb2xvcmVkQmx1ciIvPgogICAgICAgIDxmZU1lcmdlTm9kZSBpbj0iU291cmNlR3JhcGhpYyIvPgogICAgICA8L2ZlTWVyZ2U+CiAgICA8L2ZpbHRlcj4KICAgIDxmaWx0ZXIgaWQ9InNvZnRHbG93Ij4KICAgICAgPGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iOCIgcmVzdWx0PSJjb2xvcmVkQmx1ciIvPgogICAgICA8ZmVNZXJnZT4KICAgICAgICA8ZmVNZXJnZU5vZGUgaW49ImNvbG9yZWRCbHVyIi8+CiAgICAgICAgPGZlTWVyZ2VOb2RlIGluPSJTb3VyY2VHcmFwaGljIi8+CiAgICAgIDwvZmVNZXJnZT4KICAgIDwvZmlsdGVyPgogICAgPCEtLSBDb3JuZXIgcmFkaXVzIGNsaXAgLS0+CiAgICA8Y2xpcFBhdGggaWQ9InJvdW5kQ29ybmVycyI+CiAgICAgIDxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEwIiByeT0iMTEwIi8+CiAgICA8L2NsaXBQYXRoPgogIDwvZGVmcz4KCiAgPCEtLSBCYWNrZ3JvdW5kIHdpdGggcm91bmRlZCBjb3JuZXJzIC0tPgogIDxnIGNsaXAtcGF0aD0idXJsKCNyb3VuZENvcm5lcnMpIj4KICAgIDwhLS0gRGVlcCBuYXZ5IGJhY2tncm91bmQgLS0+CiAgICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0idXJsKCNiZ0dyYWQpIi8+CiAgICAKICAgIDwhLS0gU3VidGxlIHJhZGlhbCBnbG93IGluIGNlbnRlciAtLT4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iY2VudGVyR2xvdyIgY3g9IjUwJSIgY3k9IjQ1JSIgcj0iNTAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6IzFhM2E4YTtzdG9wLW9wYWNpdHk6MC42Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzBhMTYyODtzdG9wLW9wYWNpdHk6MCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiBmaWxsPSJ1cmwoI2NlbnRlckdsb3cpIi8+CgogICAgPCEtLSBEZWNvcmF0aXZlIHN0YXJzIChGbG9yaWRhIHN0YXRlIHN5bWJvbCkgLS0+CiAgICA8IS0tIFNtYWxsIHN0YXJzIHNjYXR0ZXJlZCAtLT4KICAgIDxnIG9wYWNpdHk9IjAuMjUiIGZpbGw9IiNmZmZmZmYiPgogICAgICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjgwIiByPSIyLjUiLz4KICAgICAgPGNpcmNsZSBjeD0iOTAiIGN5PSI1MCIgcj0iMS41Ii8+CiAgICAgIDxjaXJjbGUgY3g9IjQzMCIgY3k9IjcwIiByPSIyIi8+CiAgICAgIDxjaXJjbGUgY3g9IjQ2MCIgY3k9IjEwMCIgcj0iMS41Ii8+CiAgICAgIDxjaXJjbGUgY3g9IjgwIiBjeT0iNDMwIiByPSIyIi8+CiAgICAgIDxjaXJjbGUgY3g9IjQ0MCIgY3k9IjQ0MCIgcj0iMS41Ii8+CiAgICAgIDxjaXJjbGUgY3g9IjUwIiBjeT0iMzAwIiByPSIxLjUiLz4KICAgICAgPGNpcmNsZSBjeD0iNDcwIiBjeT0iMjgwIiByPSIyIi8+CiAgICA8L2c+CgogICAgPCEtLSBTSElFTEQgU0hBUEUgLSBtYWluIGVsZW1lbnQgLS0+CiAgICA8IS0tIFNoaWVsZCBvdXRlciBib3JkZXIgKGdvbGQpIC0tPgogICAgPHBhdGggZD0iTTI1NiA3MCBMMzgwIDEyMCBMMzgwIDI4MCBRMzgwIDM3MCAyNTYgNDQwIFExMzIgMzcwIDEzMiAyODAgTDEzMiAxMjAgWiIgCiAgICAgICAgICBmaWxsPSJ1cmwoI2dvbGRHcmFkKSIgZmlsdGVyPSJ1cmwoI3NvZnRHbG93KSIvPgogICAgCiAgICA8IS0tIFNoaWVsZCBpbm5lciAoYmx1ZSkgLS0+CiAgICA8cGF0aCBkPSJNMjU2IDg0IEwzNjggMTMwIEwzNjggMjc4IFEzNjggMzU4IDI1NiA0MjQgUTE0NCAzNTggMTQ0IDI3OCBMMTQ0IDEzMCBaIiAKICAgICAgICAgIGZpbGw9InVybCgjc2hpZWxkR3JhZCkiLz4KICAgIAogICAgPCEtLSBSZWQgdG9wIGJhbmQgb24gc2hpZWxkIC0tPgogICAgPHBhdGggZD0iTTI1NiA4NCBMMzY4IDEzMCBMMzY4IDE3NSBMMTQ0IDE3NSBMMTQ0IDEzMCBaIiAKICAgICAgICAgIGZpbGw9InVybCgjcmVkR3JhZCkiIG9wYWNpdHk9IjAuOSIvPgogICAgCiAgICA8IS0tIFdoaXRlIHN0cmlwZSAtLT4KICAgIDxwYXRoIGQ9Ik0xNDQgMTc1IEwzNjggMTc1IEwzNjggMjAwIEwxNDQgMjAwIFoiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9IjAuOTUiLz4KCiAgICA8IS0tIEJPT0sgaW5zaWRlIHNoaWVsZCAtLT4KICAgIDwhLS0gQm9vayBib2R5IC0tPgogICAgPHJlY3QgeD0iMTk2IiB5PSIyMTUiIHdpZHRoPSIxMjAiIGhlaWdodD0iOTAiIHJ4PSI0IiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIwLjk1Ii8+CiAgICA8IS0tIEJvb2sgc3BpbmUgLS0+CiAgICA8cmVjdCB4PSIyNTIiIHk9IjIxNSIgd2lkdGg9IjgiIGhlaWdodD0iOTAiIGZpbGw9IiNlMmU4ZjAiLz4KICAgIDwhLS0gQm9vayBsZWZ0IGNvdmVyIC0tPgogICAgPHJlY3QgeD0iMTk2IiB5PSIyMTUiIHdpZHRoPSI1NiIgaGVpZ2h0PSI5MCIgcng9IjQiIGZpbGw9IiNmOGZhZmMiLz4KICAgIDwhLS0gQm9vayBsaW5lcyAobGVmdCBwYWdlKSAtLT4KICAgIDxsaW5lIHgxPSIyMTAiIHkxPSIyNDAiIHgyPSIyNDYiIHkyPSIyNDAiIHN0cm9rZT0iIzk0YTNiOCIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPGxpbmUgeDE9IjIxMCIgeTE9IjI1MyIgeDI9IjI0NiIgeTI9IjI1MyIgc3Ryb2tlPSIjOTRhM2I4IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8bGluZSB4MT0iMjEwIiB5MT0iMjY2IiB4Mj0iMjQ2IiB5Mj0iMjY2IiBzdHJva2U9IiM5NGEzYjgiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxsaW5lIHgxPSIyMTAiIHkxPSIyNzkiIHgyPSIyMzgiIHkyPSIyNzkiIHN0cm9rZT0iIzk0YTNiOCIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPCEtLSBCb29rIHJpZ2h0IGNvdmVyIC0tPgogICAgPHJlY3QgeD0iMjYwIiB5PSIyMTUiIHdpZHRoPSI1NiIgaGVpZ2h0PSI5MCIgcng9IjQiIGZpbGw9IiNmMWY1ZjkiLz4KICAgIDwhLS0gQm9vayBsaW5lcyAocmlnaHQgcGFnZSkgLS0+CiAgICA8bGluZSB4MT0iMjY2IiB5MT0iMjQwIiB4Mj0iMzAyIiB5Mj0iMjQwIiBzdHJva2U9IiM5NGEzYjgiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxsaW5lIHgxPSIyNjYiIHkxPSIyNTMiIHgyPSIzMDIiIHkyPSIyNTMiIHN0cm9rZT0iIzk0YTNiOCIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPGxpbmUgeDE9IjI2NiIgeTE9IjI2NiIgeDI9IjMwMiIgeTI9IjI2NiIgc3Ryb2tlPSIjOTRhM2I4IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8bGluZSB4MT0iMjY2IiB5MT0iMjc5IiB4Mj0iMjkwIiB5Mj0iMjc5IiBzdHJva2U9IiM5NGEzYjgiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KCiAgICA8IS0tIEdvbGQgc3RhciBhYm92ZSBib29rIC0tPgogICAgPGcgZmlsdGVyPSJ1cmwoI2dsb3cpIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNTYsIDIwOCkiPgogICAgICA8cG9seWdvbiBwb2ludHM9IjAsLTE0IDMuNSwtNSAxMywtNSA1LjUsMS41IDguNSwxMSAwLDUgLTguNSwxMSAtNS41LDEuNSAtMTMsLTUgLTMuNSwtNSIgCiAgICAgICAgICAgICAgIGZpbGw9InVybCgjZ29sZEdyYWQpIi8+CiAgICA8L2c+CgogICAgPCEtLSBURVhUOiAiMi0xNSIgYmVsb3cgc2hpZWxkIC0tPgogICAgPHRleHQgeD0iMjU2IiB5PSI0NjgiIAogICAgICAgICAgZm9udC1mYW1pbHk9Ikdlb3JnaWEsIHNlcmlmIiAKICAgICAgICAgIGZvbnQtc2l6ZT0iMzgiIAogICAgICAgICAgZm9udC13ZWlnaHQ9IjcwMCIgCiAgICAgICAgICBmaWxsPSJ1cmwoI2dvbGRHcmFkKSIgCiAgICAgICAgICB0ZXh0LWFuY2hvcj0ibWlkZGxlIgogICAgICAgICAgbGV0dGVyLXNwYWNpbmc9IjQiCiAgICAgICAgICBmaWx0ZXI9InVybCgjZ2xvdykiPjItMTU8L3RleHQ+CiAgICAKICAgIDwhLS0gVEVYVDogIkZMIiBzbWFsbCBsYWJlbCAtLT4KICAgIDx0ZXh0IHg9IjI1NiIgeT0iNDkyIiAKICAgICAgICAgIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLCBzZXJpZiIgCiAgICAgICAgICBmb250LXNpemU9IjE2IiAKICAgICAgICAgIGZpbGw9IiM5M2M1ZmQiIAogICAgICAgICAgdGV4dC1hbmNob3I9Im1pZGRsZSIKICAgICAgICAgIGxldHRlci1zcGFjaW5nPSI2IgogICAgICAgICAgb3BhY2l0eT0iMC44Ij5GTE9SSURBPC90ZXh0PgoKICAgIDwhLS0gRGVjb3JhdGl2ZSBnb2xkIGxpbmVzIHVuZGVyIHRleHQgLS0+CiAgICA8bGluZSB4MT0iMTgwIiB5MT0iNDc1IiB4Mj0iMjMwIiB5Mj0iNDc1IiBzdHJva2U9InVybCgjZ29sZEdyYWQpIiBzdHJva2Utd2lkdGg9IjEiIG9wYWNpdHk9IjAuNSIvPgogICAgPGxpbmUgeDE9IjI4MiIgeTE9IjQ3NSIgeDI9IjMzMiIgeTI9IjQ3NSIgc3Ryb2tlPSJ1cmwoI2dvbGRHcmFkKSIgc3Ryb2tlLXdpZHRoPSIxIiBvcGFjaXR5PSIwLjUiLz4KICA8L2c+CgogIDwhLS0gT3V0ZXIgcm91bmRlZCBib3JkZXIgLS0+CiAgPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTAiIHJ5PSIxMTAiIGZpbGw9Im5vbmUiIAogICAgICAgIHN0cm9rZT0idXJsKCNnb2xkR3JhZCkiIHN0cm9rZS13aWR0aD0iNiIgb3BhY2l0eT0iMC40Ii8+Cjwvc3ZnPgo="/>
-<link rel="apple-touch-icon" sizes="512x512" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPGRlZnM+CiAgICA8IS0tIEJhY2tncm91bmQgZ3JhZGllbnQgLSBkZWVwIG5hdnkgdG8gcm95YWwgYmx1ZSAtLT4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmdHcmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6IzBhMTYyOCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjUwJSIgc3R5bGU9InN0b3AtY29sb3I6IzBkMjE1OCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMwYTE2MjgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8IS0tIFNoaWVsZCBncmFkaWVudCAtLT4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic2hpZWxkR3JhZCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMxYTNhOGEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMGQyMTU4Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPCEtLSBHb2xkIGdyYWRpZW50IC0tPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnb2xkR3JhZCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojZmZkNzAwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTAlIiBzdHlsZT0ic3RvcC1jb2xvcjojZmZiODAwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6I2U2OTkwMCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDwhLS0gUmVkIGdyYWRpZW50IGZvciB0b3Agc2hpZWxkIGJhbmQgLS0+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InJlZEdyYWQiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6I2RjMjYyNiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiNiOTFjMWMiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8IS0tIEdsb3cgZmlsdGVyIC0tPgogICAgPGZpbHRlciBpZD0iZ2xvdyI+CiAgICAgIDxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjMiIHJlc3VsdD0iY29sb3JlZEJsdXIiLz4KICAgICAgPGZlTWVyZ2U+CiAgICAgICAgPGZlTWVyZ2VOb2RlIGluPSJjb2xvcmVkQmx1ciIvPgogICAgICAgIDxmZU1lcmdlTm9kZSBpbj0iU291cmNlR3JhcGhpYyIvPgogICAgICA8L2ZlTWVyZ2U+CiAgICA8L2ZpbHRlcj4KICAgIDxmaWx0ZXIgaWQ9InNvZnRHbG93Ij4KICAgICAgPGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iOCIgcmVzdWx0PSJjb2xvcmVkQmx1ciIvPgogICAgICA8ZmVNZXJnZT4KICAgICAgICA8ZmVNZXJnZU5vZGUgaW49ImNvbG9yZWRCbHVyIi8+CiAgICAgICAgPGZlTWVyZ2VOb2RlIGluPSJTb3VyY2VHcmFwaGljIi8+CiAgICAgIDwvZmVNZXJnZT4KICAgIDwvZmlsdGVyPgogICAgPCEtLSBDb3JuZXIgcmFkaXVzIGNsaXAgLS0+CiAgICA8Y2xpcFBhdGggaWQ9InJvdW5kQ29ybmVycyI+CiAgICAgIDxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEwIiByeT0iMTEwIi8+CiAgICA8L2NsaXBQYXRoPgogIDwvZGVmcz4KCiAgPCEtLSBCYWNrZ3JvdW5kIHdpdGggcm91bmRlZCBjb3JuZXJzIC0tPgogIDxnIGNsaXAtcGF0aD0idXJsKCNyb3VuZENvcm5lcnMpIj4KICAgIDwhLS0gRGVlcCBuYXZ5IGJhY2tncm91bmQgLS0+CiAgICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0idXJsKCNiZ0dyYWQpIi8+CiAgICAKICAgIDwhLS0gU3VidGxlIHJhZGlhbCBnbG93IGluIGNlbnRlciAtLT4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iY2VudGVyR2xvdyIgY3g9IjUwJSIgY3k9IjQ1JSIgcj0iNTAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6IzFhM2E4YTtzdG9wLW9wYWNpdHk6MC42Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzBhMTYyODtzdG9wLW9wYWNpdHk6MCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiBmaWxsPSJ1cmwoI2NlbnRlckdsb3cpIi8+CgogICAgPCEtLSBEZWNvcmF0aXZlIHN0YXJzIChGbG9yaWRhIHN0YXRlIHN5bWJvbCkgLS0+CiAgICA8IS0tIFNtYWxsIHN0YXJzIHNjYXR0ZXJlZCAtLT4KICAgIDxnIG9wYWNpdHk9IjAuMjUiIGZpbGw9IiNmZmZmZmYiPgogICAgICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjgwIiByPSIyLjUiLz4KICAgICAgPGNpcmNsZSBjeD0iOTAiIGN5PSI1MCIgcj0iMS41Ii8+CiAgICAgIDxjaXJjbGUgY3g9IjQzMCIgY3k9IjcwIiByPSIyIi8+CiAgICAgIDxjaXJjbGUgY3g9IjQ2MCIgY3k9IjEwMCIgcj0iMS41Ii8+CiAgICAgIDxjaXJjbGUgY3g9IjgwIiBjeT0iNDMwIiByPSIyIi8+CiAgICAgIDxjaXJjbGUgY3g9IjQ0MCIgY3k9IjQ0MCIgcj0iMS41Ii8+CiAgICAgIDxjaXJjbGUgY3g9IjUwIiBjeT0iMzAwIiByPSIxLjUiLz4KICAgICAgPGNpcmNsZSBjeD0iNDcwIiBjeT0iMjgwIiByPSIyIi8+CiAgICA8L2c+CgogICAgPCEtLSBTSElFTEQgU0hBUEUgLSBtYWluIGVsZW1lbnQgLS0+CiAgICA8IS0tIFNoaWVsZCBvdXRlciBib3JkZXIgKGdvbGQpIC0tPgogICAgPHBhdGggZD0iTTI1NiA3MCBMMzgwIDEyMCBMMzgwIDI4MCBRMzgwIDM3MCAyNTYgNDQwIFExMzIgMzcwIDEzMiAyODAgTDEzMiAxMjAgWiIgCiAgICAgICAgICBmaWxsPSJ1cmwoI2dvbGRHcmFkKSIgZmlsdGVyPSJ1cmwoI3NvZnRHbG93KSIvPgogICAgCiAgICA8IS0tIFNoaWVsZCBpbm5lciAoYmx1ZSkgLS0+CiAgICA8cGF0aCBkPSJNMjU2IDg0IEwzNjggMTMwIEwzNjggMjc4IFEzNjggMzU4IDI1NiA0MjQgUTE0NCAzNTggMTQ0IDI3OCBMMTQ0IDEzMCBaIiAKICAgICAgICAgIGZpbGw9InVybCgjc2hpZWxkR3JhZCkiLz4KICAgIAogICAgPCEtLSBSZWQgdG9wIGJhbmQgb24gc2hpZWxkIC0tPgogICAgPHBhdGggZD0iTTI1NiA4NCBMMzY4IDEzMCBMMzY4IDE3NSBMMTQ0IDE3NSBMMTQ0IDEzMCBaIiAKICAgICAgICAgIGZpbGw9InVybCgjcmVkR3JhZCkiIG9wYWNpdHk9IjAuOSIvPgogICAgCiAgICA8IS0tIFdoaXRlIHN0cmlwZSAtLT4KICAgIDxwYXRoIGQ9Ik0xNDQgMTc1IEwzNjggMTc1IEwzNjggMjAwIEwxNDQgMjAwIFoiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9IjAuOTUiLz4KCiAgICA8IS0tIEJPT0sgaW5zaWRlIHNoaWVsZCAtLT4KICAgIDwhLS0gQm9vayBib2R5IC0tPgogICAgPHJlY3QgeD0iMTk2IiB5PSIyMTUiIHdpZHRoPSIxMjAiIGhlaWdodD0iOTAiIHJ4PSI0IiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIwLjk1Ii8+CiAgICA8IS0tIEJvb2sgc3BpbmUgLS0+CiAgICA8cmVjdCB4PSIyNTIiIHk9IjIxNSIgd2lkdGg9IjgiIGhlaWdodD0iOTAiIGZpbGw9IiNlMmU4ZjAiLz4KICAgIDwhLS0gQm9vayBsZWZ0IGNvdmVyIC0tPgogICAgPHJlY3QgeD0iMTk2IiB5PSIyMTUiIHdpZHRoPSI1NiIgaGVpZ2h0PSI5MCIgcng9IjQiIGZpbGw9IiNmOGZhZmMiLz4KICAgIDwhLS0gQm9vayBsaW5lcyAobGVmdCBwYWdlKSAtLT4KICAgIDxsaW5lIHgxPSIyMTAiIHkxPSIyNDAiIHgyPSIyNDYiIHkyPSIyNDAiIHN0cm9rZT0iIzk0YTNiOCIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPGxpbmUgeDE9IjIxMCIgeTE9IjI1MyIgeDI9IjI0NiIgeTI9IjI1MyIgc3Ryb2tlPSIjOTRhM2I4IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8bGluZSB4MT0iMjEwIiB5MT0iMjY2IiB4Mj0iMjQ2IiB5Mj0iMjY2IiBzdHJva2U9IiM5NGEzYjgiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxsaW5lIHgxPSIyMTAiIHkxPSIyNzkiIHgyPSIyMzgiIHkyPSIyNzkiIHN0cm9rZT0iIzk0YTNiOCIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPCEtLSBCb29rIHJpZ2h0IGNvdmVyIC0tPgogICAgPHJlY3QgeD0iMjYwIiB5PSIyMTUiIHdpZHRoPSI1NiIgaGVpZ2h0PSI5MCIgcng9IjQiIGZpbGw9IiNmMWY1ZjkiLz4KICAgIDwhLS0gQm9vayBsaW5lcyAocmlnaHQgcGFnZSkgLS0+CiAgICA8bGluZSB4MT0iMjY2IiB5MT0iMjQwIiB4Mj0iMzAyIiB5Mj0iMjQwIiBzdHJva2U9IiM5NGEzYjgiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxsaW5lIHgxPSIyNjYiIHkxPSIyNTMiIHgyPSIzMDIiIHkyPSIyNTMiIHN0cm9rZT0iIzk0YTNiOCIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPGxpbmUgeDE9IjI2NiIgeTE9IjI2NiIgeDI9IjMwMiIgeTI9IjI2NiIgc3Ryb2tlPSIjOTRhM2I4IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8bGluZSB4MT0iMjY2IiB5MT0iMjc5IiB4Mj0iMjkwIiB5Mj0iMjc5IiBzdHJva2U9IiM5NGEzYjgiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KCiAgICA8IS0tIEdvbGQgc3RhciBhYm92ZSBib29rIC0tPgogICAgPGcgZmlsdGVyPSJ1cmwoI2dsb3cpIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNTYsIDIwOCkiPgogICAgICA8cG9seWdvbiBwb2ludHM9IjAsLTE0IDMuNSwtNSAxMywtNSA1LjUsMS41IDguNSwxMSAwLDUgLTguNSwxMSAtNS41LDEuNSAtMTMsLTUgLTMuNSwtNSIgCiAgICAgICAgICAgICAgIGZpbGw9InVybCgjZ29sZEdyYWQpIi8+CiAgICA8L2c+CgogICAgPCEtLSBURVhUOiAiMi0xNSIgYmVsb3cgc2hpZWxkIC0tPgogICAgPHRleHQgeD0iMjU2IiB5PSI0NjgiIAogICAgICAgICAgZm9udC1mYW1pbHk9Ikdlb3JnaWEsIHNlcmlmIiAKICAgICAgICAgIGZvbnQtc2l6ZT0iMzgiIAogICAgICAgICAgZm9udC13ZWlnaHQ9IjcwMCIgCiAgICAgICAgICBmaWxsPSJ1cmwoI2dvbGRHcmFkKSIgCiAgICAgICAgICB0ZXh0LWFuY2hvcj0ibWlkZGxlIgogICAgICAgICAgbGV0dGVyLXNwYWNpbmc9IjQiCiAgICAgICAgICBmaWx0ZXI9InVybCgjZ2xvdykiPjItMTU8L3RleHQ+CiAgICAKICAgIDwhLS0gVEVYVDogIkZMIiBzbWFsbCBsYWJlbCAtLT4KICAgIDx0ZXh0IHg9IjI1NiIgeT0iNDkyIiAKICAgICAgICAgIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLCBzZXJpZiIgCiAgICAgICAgICBmb250LXNpemU9IjE2IiAKICAgICAgICAgIGZpbGw9IiM5M2M1ZmQiIAogICAgICAgICAgdGV4dC1hbmNob3I9Im1pZGRsZSIKICAgICAgICAgIGxldHRlci1zcGFjaW5nPSI2IgogICAgICAgICAgb3BhY2l0eT0iMC44Ij5GTE9SSURBPC90ZXh0PgoKICAgIDwhLS0gRGVjb3JhdGl2ZSBnb2xkIGxpbmVzIHVuZGVyIHRleHQgLS0+CiAgICA8bGluZSB4MT0iMTgwIiB5MT0iNDc1IiB4Mj0iMjMwIiB5Mj0iNDc1IiBzdHJva2U9InVybCgjZ29sZEdyYWQpIiBzdHJva2Utd2lkdGg9IjEiIG9wYWNpdHk9IjAuNSIvPgogICAgPGxpbmUgeDE9IjI4MiIgeTE9IjQ3NSIgeDI9IjMzMiIgeTI9IjQ3NSIgc3Ryb2tlPSJ1cmwoI2dvbGRHcmFkKSIgc3Ryb2tlLXdpZHRoPSIxIiBvcGFjaXR5PSIwLjUiLz4KICA8L2c+CgogIDwhLS0gT3V0ZXIgcm91bmRlZCBib3JkZXIgLS0+CiAgPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTAiIHJ5PSIxMTAiIGZpbGw9Im5vbmUiIAogICAgICAgIHN0cm9rZT0idXJsKCNnb2xkR3JhZCkiIHN0cm9rZS13aWR0aD0iNiIgb3BhY2l0eT0iMC40Ii8+Cjwvc3ZnPgo="/>
-<meta name="apple-mobile-web-app-capable" content="yes"/>
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
-<meta name="apple-mobile-web-app-title" content="Estudio 2-15"/>
-<link rel="manifest" href="manifest.json?v=20260811-1"/>
-<meta name="theme-color" content="#07111f"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Academia 2-15 Florida | William</title>
-<style>
-
-
-  #splash{
-position:fixed;
-inset:0;
-z-index:99999;
-background:linear-gradient(160deg,#020617,#07111f,#0f172a);
-display:flex;
-align-items:center;
-justify-content:center;
-}
-
-.splash-card{
-text-align:center;
-padding:30px;
-border-radius:25px;
-background:rgba(15,23,42,.9);
-border:1px solid #334155;
-box-shadow:0 0 30px rgba(59,130,246,.4);
-}
-
-.splash-icon{
-font-size:60px;
-animation:pulse 1.5s infinite;
-}
-
-.splash-title{
-font-size:28px;
-font-weight:700;
-margin-top:10px;
-}
-
-.splash-subtitle{
-color:#93c5fd;
-margin-top:8px;
-}
-
-.splash-loader{
-margin-top:20px;
-height:4px;
-width:120px;
-background:#3b82f6;
-animation:loader 1.5s infinite;
-}
-
-@keyframes pulse{
-50%{transform:scale(1.1);}
-}
-
-@keyframes loader{
-0%{width:20px;}
-50%{width:120px;}
-100%{width:20px;}
-}
-:root{--bg:#07111f;--soft:#1e293b;--line:#334155;--txt:#f8fafc;--muted:#94a3b8;--green:#22c55e;--blue:#3b82f6;--yellow:#f59e0b;--red:#ef4444;}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:radial-gradient(circle at 20% 0%,rgba(34,197,94,.15),transparent 30%),radial-gradient(circle at 80% 0%,rgba(59,130,246,.18),transparent 30%),linear-gradient(160deg,#07111f,#0f172a 55%,#111827);color:var(--txt);min-height:100vh;}
-header{position:sticky;top:0;z-index:10;background:rgba(7,17,31,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 16px;}
-.hi{max-width:900px;margin:auto;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;}
-h1{font-size:1.05rem;font-weight:800;}
-.sub{color:var(--muted);font-size:.78rem;margin-top:2px;}
-.nav{display:flex;gap:6px;flex-wrap:wrap;}
-button{font-family:inherit;cursor:pointer;}
-.btn{border:0;border-radius:10px;padding:9px 13px;font-weight:700;font-size:.85rem;transition:.15s;}
-.btn:hover{opacity:.85;transform:translateY(-1px);}
-.pri{background:var(--green);color:#052e16;}
-.sec{background:var(--soft);color:var(--txt);border:1px solid var(--line);}
-.blu{background:var(--blue);color:#fff;}
-.yel{background:var(--yellow);color:#451a03;}
-.red{background:var(--red);color:#fff;}
-.wrap{max-width:900px;margin:auto;padding:14px;}
-.card{background:rgba(15,23,42,.92);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.3);margin-bottom:14px;}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;}
-.lc{background:rgba(15,23,42,.95);border:1px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;transition:.15s;}
-.lc:hover{transform:translateY(-2px);border-color:var(--green);}
-.lc.locked{opacity:.4;cursor:not-allowed;}
-.lc h3{font-size:.9rem;margin-bottom:5px;}
-.lc p{color:var(--muted);font-size:.8rem;line-height:1.4;}
-.badge{display:inline-block;border-radius:999px;padding:2px 7px;font-size:.7rem;font-weight:700;margin:3px 2px 0 0;}
-.bg{background:#064e3b;color:#bbf7d0;}.bb{background:#1e3a8a;color:#dbeafe;}.by{background:#78350f;color:#fde68a;}.br{background:#7f1d1d;color:#fca5a5;}
-.hidden{display:none!important;}
-.st{font-size:.9rem;color:#93c5fd;font-weight:700;border-bottom:1px solid var(--line);padding-bottom:5px;margin:18px 0 8px;}
-.box{background:#0b1220;border:1px solid var(--line);border-radius:12px;padding:12px;margin:6px 0;line-height:1.65;}
-.box h4{color:#bbf7d0;font-size:.88rem;margin-bottom:6px;}
-.box p,.box li{color:#e2e8f0;font-size:.86rem;}
-.box ul{padding-left:16px;}
-.ex{border-left:4px solid var(--green);background:#061a0e;padding:12px;border-radius:10px;margin:6px 0;}
-.ex b{color:#bbf7d0;display:block;margin-bottom:3px;font-size:.85rem;}
-.ex p{color:#d1fae5;font-size:.84rem;line-height:1.6;}
-.memo{font-weight:700;color:#fde68a;font-size:.88rem;}
-.term{display:grid;grid-template-columns:minmax(120px,.38fr) 1fr;gap:8px;border-bottom:1px solid #1e3a5f;padding:8px 0;align-items:start;}
-.term:last-child{border-bottom:0;}
-.term b{color:#93c5fd;font-size:.82rem;}
-.term span{color:#e2e8f0;font-size:.82rem;}
-.trap{background:#1a0a00;border-left:3px solid var(--yellow);border-radius:7px;padding:8px 11px;margin:4px 0;font-size:.83rem;color:#fde68a;}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;}
-.prog{height:8px;background:#273449;border-radius:999px;overflow:hidden;margin:10px 0;}
-.bar{height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--blue));transition:width .3s;}
-.qtext{font-size:1rem;font-weight:800;line-height:1.5;margin:12px 0;color:#f0f9ff;}
-.opt{display:block;width:100%;text-align:left;background:#0b1220;border:2px solid var(--line);color:var(--txt);padding:11px 14px;margin:7px 0;border-radius:11px;font-size:.87rem;line-height:1.4;transition:.15s;}
-.opt:hover{border-color:#93c5fd;background:#0f1e35;}
-.opt.correct{background:#14532d;border-color:var(--green);color:#bbf7d0;}
-.opt.wrong{background:#7f1d1d;border-color:var(--red);color:#fca5a5;}
-.fb{background:#0a1628;border:1px solid var(--line);border-radius:12px;padding:12px;color:#bfdbfe;line-height:1.65;margin-top:10px;font-size:.86rem;}
-.flash{min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:1.1rem;font-weight:800;line-height:1.5;background:#0b1220;border:2px dashed #475569;border-radius:16px;padding:20px;cursor:pointer;transition:.2s;gap:8px;}
-.flash:hover{border-color:var(--green);}
-.flash.back{background:#061a0e;border-color:var(--green);border-style:solid;font-size:.92rem;font-weight:600;color:#d1fae5;}
-.flash small{font-size:.75rem;color:var(--muted);font-weight:400;}
-.sbig{font-size:3.2rem;font-weight:900;text-align:center;margin:10px 0;}
-.ssub{text-align:center;color:var(--muted);margin-bottom:14px;}
-table{width:100%;border-collapse:collapse;}
-td,th{border-bottom:1px solid #1e3a5f;padding:8px;text-align:left;font-size:.83rem;}
-th{color:#bfdbfe;}
-.qnum{font-size:.72rem;color:var(--muted);font-weight:600;margin-bottom:6px;display:block;}
-.footer{text-align:center;color:var(--muted);font-size:.76rem;padding:20px;}
-@media(max-width:600px){.term{grid-template-columns:1fr}.hi{display:block}.nav{margin-top:8px}.btn{padding:8px 10px;font-size:.8rem}}
-</style>
-<link rel="stylesheet" href="ui-modern.css?v=20260724-9"/>
-<link rel="stylesheet" href="training-30.css?v=20260730-1"/>
-<link rel="stylesheet" href="academia-pro.css?v=20260809-1"/>
-<link rel="stylesheet" href="orbital-hero.css?v=20260811-6"/>
-<link rel="stylesheet" href="interaction-fx.css?v=20260810-1"/>
-<link rel="stylesheet" href="academia-i18n.css?v=20260901-1"/>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-title" content="Academia 2-15"/>
+  <meta name="theme-color" content="#f5f7fc"/>
+  <title>Academia 2-15 Florida · Vida, salud y anualidades</title>
+  <link rel="manifest" href="manifest.json?v=20261214"/>
+  <link rel="icon" href="icon-192.png"/>
+  <link rel="apple-touch-icon" href="apple-touch-icon.png"/>
+  <link rel="preload" href="fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin/>
+  <link rel="preload" href="miami.webp" as="image"/>
+  <link rel="stylesheet" href="academia-i18n.css?v=20260901-1"/>
+  <link rel="stylesheet" href="ui-modern.css?v=20261214"/>
+  <link rel="stylesheet" href="training-30.css?v=20261214"/>
 </head>
 <body>
-  <div id="splash">
-  <div class="splash-card">
-    <div class="splash-icon">🛡️</div>
-    <div class="splash-title">Estudio 2-15</div>
-    <div class="splash-subtitle">Florida Life • Health • Annuities</div>
-    <div class="splash-loader"></div>
-  </div>
-</div>
 <header>
   <div class="hi">
-    <div class="pro-brand"><span class="pro-brand-mark" aria-hidden="true">2·15</span><div><h1>📚 Academia Personal 2-15 Florida</h1><div class="sub">Preparación especializada · Florida Life, Health &amp; Annuities</div></div></div>
+    <button class="brand" onclick="goHome()" aria-label="Academia 2-15">
+      <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#4057ed"/><path fill="white" d="m4 16 16-8 16 8-16 8zM10 21l10 5 10-5v6c-6 5-14 5-20 0z"/><path stroke="white" stroke-width="2" stroke-linecap="round" d="M34 17v8"/></svg>
+      <span>Academia <b>2-15</b></span>
+    </button>
+    <nav class="primary" aria-label="Navegación principal">
+      <button data-tab="home" onclick="goHome()"><i data-icon="home"></i>Inicio</button>
+      <button data-tab="lesson" onclick="showLibrary()"><i data-icon="book"></i>Lecciones</button>
+      <button data-tab="practice" onclick="showPractice()"><i data-icon="zap"></i>Práctica</button>
+      <button data-tab="simulacro" onclick="startSimulacro()"><i data-icon="target"></i>Simulacro</button>
+      <button data-tab="stats" onclick="showStats()"><i data-icon="chart"></i>Progreso</button>
+    </nav>
     <div class="nav">
-      <button class="btn sec" onclick="goHome()">🏠 Inicio</button>
-      <button class="btn blu" onclick="startMixed()">⚡ Examen mixto</button>
-      <button class="btn sec" onclick="showStats()">📊 Progreso</button>
-      <button class="btn" style="background:linear-gradient(135deg,#7c3aed,#4f46e5);color:#fff;" onclick="startSimulacro()">🎯 Simulacro</button>
-      <button class="btn" style="background:linear-gradient(135deg,#2563eb,#1e40af);color:#fff;" onclick="goHome();setTimeout(()=>document.getElementById('training-launcher')?.scrollIntoView({behavior:'smooth'}),50)">🧩 Modo Trampa</button>
-      <a class="btn pro-nav-link" href="pro.html">✨ Academia Pro</a>
+      <button class="ui-control" id="motion" type="button"></button>
+      <button class="ui-control" id="ui-font-toggle" type="button">A+</button>
+      <button class="ui-control" id="ui-theme-toggle" type="button"></button>
     </div>
   </div>
 </header>
-<div class="wrap">
+<main class="wrap">
+  <p id="save-warning" role="alert" hidden>No se pudo guardar el progreso en este dispositivo.</p>
   <section id="home">
-    <div class="card pro-hero-card">
-      <div class="pro-hero-copy">
-        <span class="pro-kicker">ACADEMIA 2-15 · FLORIDA</span>
-        <h2 style="margin-bottom:8px">Entrena con intención. Llega al examen con confianza.</h2>
-        <p style="color:var(--muted);font-size:.86rem">Tu preparación completa para la licencia 2-15: 20 lecciones, práctica inteligente, refuerzo de errores y simulacro oficial en una sola ruta.</p>
-        <div class="row pro-hero-actions"><button class="btn pri" onclick="startMixed()">⚡ Continuar repasando</button><button class="btn yel" onclick="showPlan()">📋 Ver mi plan</button></div>
-        <div class="pro-trust-row" aria-label="Características principales"><span>✓ Progreso conservado</span><span>✓ Enfoque Florida</span><span>✓ Acceso fundador</span></div>
+    <div class="overview">
+      <div class="hero">
+        <canvas id="shield" width="400" height="440" aria-hidden="true"></canvas>
+        <div class="eyebrow"><i data-icon="pin"></i>Florida</div>
+        <h1>Licencia 2-15</h1>
+        <p>Vida, salud y anualidades</p>
+        <div class="hero-actions">
+          <button id="continue" class="btn" type="button"><span id="resume-label">Empezar a estudiar</span><i data-icon="right"></i></button>
+          <button class="btn" onclick="showPlan()"><i data-icon="calendar"></i>Mi plan</button>
+        </div>
       </div>
-      <div class="pro-hero-visual orbital-hero" data-orbital-system aria-label="Accesos rápidos de Academia 2-15">
-        <div class="orbital-label" aria-hidden="true"><span>SISTEMA ORBITAL</span><strong>Academia 2-15</strong></div>
-        <div class="orbital-grid" aria-hidden="true"></div>
-        <span class="orbital-ring orbital-ring-a" aria-hidden="true"></span>
-        <span class="orbital-ring orbital-ring-b" aria-hidden="true"></span>
-        <button type="button" class="orbital-core" data-orbital-action="mixed" aria-label="Comenzar examen mixto">
-          <span>ACADEMIA</span><strong>2·15</strong><small>FLORIDA</small>
+      <article class="overview-card panel" data-i18n-private>
+        <div class="section-head">
+          <h2>Mi progreso</h2>
+          <button class="link" onclick="showStats()">Ver detalle <i data-icon="right"></i></button>
+        </div>
+        <div class="progress-info">
+          <strong id="completion-ring">0%</strong>
+          <div><b id="completion-count"></b><p>Lecciones completadas</p></div>
+        </div>
+        <div class="metrics">
+          <div><b id="quiz-count">0</b><span>Quizzes</span></div>
+          <div><b id="best-mark">—</b><span>Mejor nota</span></div>
+          <div><b id="exam-count">0</b><span>Simulacros</span></div>
+        </div>
+      </article>
+    </div>
+    <div id="practice">
+      <div class="section-head">
+        <h2>Práctica rápida</h2>
+        <button class="link" onclick="showChallenges()">Retos por tema <i data-icon="right"></i></button>
+      </div>
+      <div class="shortcuts">
+        <button class="panel" onclick="startMixed()">
+          <i class="tile blue" data-icon="zap"></i><span><b>Examen mixto</b><small>35 preguntas</small></span><i data-icon="chevron"></i>
         </button>
-        <button type="button" class="orbital-node orbital-node-lessons" data-orbital-node data-orbital-action="lessons" aria-label="Abrir las 20 lecciones">
-          <span class="orbital-node-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Zm16 0A2.5 2.5 0 0 0 17.5 3H13v16h4.5a2.5 2.5 0 0 1 2.5 2.5v-16Z"/></svg></span>
-          <b>20</b><small>Lecciones</small>
+        <button class="panel" onclick="startSimulacro()">
+          <i class="tile violet" data-icon="target"></i><span><b>Simulacro</b><small>165 preguntas · 2 h 45</small></span><i data-icon="chevron"></i>
         </button>
-        <button type="button" class="orbital-node orbital-node-killer" data-orbital-node data-orbital-action="killer" aria-label="Abrir Modo Trampa completo">
-          <span class="orbital-node-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.4c0 4.8 3.1 8.1 7.5 9.6 4.4-1.5 7.5-4.8 7.5-9.6V6L12 3Z"/><path d="m8.8 12 2.1 2.1 4.5-4.7"/></svg></span>
-          <b>MT</b><small>Modo Trampa</small>
+        <a class="panel" href="modo-trampa.html">
+          <i class="tile orange" data-icon="brain"></i><span><b>Modo Trampa</b><small>Preguntas difíciles</small></span><i data-icon="chevron"></i>
+        </a>
+        <button class="panel" onclick="openDecks()">
+          <i class="tile teal" data-icon="cards"></i><span><b>Tarjetas</b><small>Repaso de memoria</small></span><i data-icon="chevron"></i>
         </button>
-        <button type="button" class="orbital-node orbital-node-sim" data-orbital-node data-orbital-action="simulacro" aria-label="Abrir simulacro oficial de 150 preguntas">
-          <span class="orbital-node-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 2v3m10 7h-3M12 22v-3M2 12h3"/></svg></span>
-          <b>150</b><small>Simulacro</small>
-        </button>
-        <button type="button" class="orbital-node orbital-node-progress" data-orbital-node data-orbital-action="progress" aria-label="Ver mi progreso guardado">
-          <span class="orbital-node-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19V9m7 10V4m7 15v-7"/></svg></span>
-          <b>↗</b><small>Progreso</small>
-        </button>
-        <p class="orbital-hint">Toca una órbita para entrar</p>
       </div>
     </div>
-    <div id="pro-progress-overview" class="pro-progress-overview" aria-label="Resumen de tu actividad"></div>
-    <div class="pro-section-heading"><div><span>RUTA DE PREPARACIÓN</span><h2>Todo lo que necesitas para dominar Florida 2-15</h2></div><p>Avanza en cuatro movimientos claros, sin perder tu historial ni cambiar el contenido.</p></div>
-    <div class="pro-path-grid">
-      <button type="button" class="pro-path-card" onclick="document.getElementById('grid')?.scrollIntoView({behavior:'smooth'})"><span class="pro-path-number">01</span><b>Aprende</b><small>20 lecciones organizadas con explicación, ejemplos y vocabulario.</small></button>
-      <button type="button" class="pro-path-card" onclick="startMixed()"><span class="pro-path-number">02</span><b>Practica</b><small>Examen mixto para comprobar comprensión y detectar errores.</small></button>
-      <button type="button" class="pro-path-card" onclick="startSimulacro()"><span class="pro-path-number">03</span><b>Simula</b><small>150 preguntas con reloj y condiciones cercanas al examen.</small></button>
-      <button type="button" class="pro-path-card" onclick="showStats()"><span class="pro-path-number">04</span><b>Corrige</b><small>Revisa resultados y vuelve directamente a tus puntos débiles.</small></button>
+    <div class="study-columns">
+      <div id="library">
+        <div class="section-head">
+          <h2>Lecciones</h2>
+          <label class="search"><i data-icon="search"></i><input type="search" id="search" placeholder="Buscar lección" aria-label="Buscar lección"/></label>
+        </div>
+        <div class="filters" role="group" aria-label="Filtrar lecciones">
+          <button data-filter="all" aria-pressed="true">Todas</button>
+          <button data-filter="pending" aria-pressed="false">Pendientes</button>
+          <button data-filter="done" aria-pressed="false">Completadas</button>
+        </div>
+        <div class="panel" id="grid"></div>
+        <p id="no-lessons" role="status" hidden>No hay lecciones con estos filtros.</p>
+      </div>
+      <aside id="challenges">
+        <div class="section-head"><h2>Retos por tema</h2></div>
+        <div id="challenge-list"></div>
+        <div class="more panel">
+          <a href="refuerzo-debilidades.html"><i data-icon="layers"></i>Refuerzo de debilidades<i data-icon="chevron"></i></a>
+          <a href="examen-avanzado.html"><i data-icon="badge"></i>Examen avanzado<i data-icon="chevron"></i></a>
+        </div>
+      </aside>
     </div>
-    <div class="pro-lessons-heading"><span>CONTENIDO ACTIVO</span><h2>Las 20 lecciones de tu academia</h2></div>
-    <div class="grid" id="grid"></div>
   </section>
+  <dialog id="decks" aria-labelledby="deck-title">
+    <div class="section-head"><h2 id="deck-title">Tarjetas por lección</h2><button class="ui-control" aria-label="Cerrar" onclick="this.closest('dialog').close()"><i data-icon="close"></i></button></div>
+    <div id="deck-list"></div>
+  </dialog>
+  <dialog id="intro" aria-label="Introducción">
+    <button class="ui-control" aria-label="Cerrar" onclick="this.closest('dialog').close()"><i data-icon="close"></i></button>
+    <div class="splash-card">
+      <div class="splash-icon"></div>
+      <h2>Academia 2-15</h2>
+    </div>
+  </dialog>
   <section id="plan" class="hidden">
     <div class="card">
       <button class="btn sec" onclick="goHome()">← Volver</button>
-      <h2 style="margin:12px 0 10px">Plan de estudio — 45 min/día</h2>
-      <div class="box"><h4>⏱️ Rutina diaria</h4><ul><li><b>10 min:</b> Lee la explicación de la lección.</li><li><b>10 min:</b> Lee los ejemplos con calma.</li><li><b>10 min:</b> Di las frases de memoria en voz alta.</li><li><b>10 min:</b> Haz el quiz sin mirar.</li><li><b>5 min:</b> Repasa solo lo que fallaste.</li></ul></div>
-      <div class="box"><h4>🎯 Meta: 70% para aprobar</h4><p>150 preguntas en el examen. Necesitas 105 correctas (70%). Si en el quiz sacas 80%+, vas bien. Menos de 70%: repasa antes de avanzar.</p></div>
-      <div class="box"><h4>🧠 Cómo memorizar mejor</h4><p>Repasa cada lección hoy, mañana y en 3 días. Las frases de memoria anclan los conceptos. Explícale el tema a alguien — si puedes explicarlo, lo aprendiste.</p></div>
+      <h2>Plan de estudio — 45 min/día</h2>
+      <div class="box"><h4>Rutina diaria</h4><ul><li>10 min · Lee la explicación de la lección.</li><li>10 min · Analiza los ejemplos y piensa en un caso similar.</li><li>10 min · Practica con las tarjetas.</li><li>10 min · Responde preguntas del tema.</li><li>5 min · Revisa los errores y anota lo que debes repasar.</li></ul></div>
+      <div class="box"><h4>Objetivo del simulacro</h4><p>Busca al menos 105 aciertos en las 150 preguntas puntuables. El simulacro completo incluye otras 15 de prueba y dura 2 h 45 min.</p></div>
+      <div class="box"><h4>Repaso espaciado</h4><p>Vuelve mañana y en tres días. Intenta explicar cada concepto de memoria antes de consultar la respuesta.</p></div>
+      <button class="btn pri" onclick="resumeLesson()">Ir a mi lección</button>
     </div>
   </section>
   <section id="lesson" class="hidden">
     <div class="card">
-      <button class="btn sec" onclick="goHome()">← Volver</button>
-      <h2 id="ltitle" style="margin:12px 0 6px"></h2>
-      <p id="lintro" style="color:var(--muted);font-size:.86rem;margin-bottom:12px"></p>
+      <button class="btn sec" onclick="showLibrary()">← Lecciones</button>
+      <h2 id="ltitle"></h2>
+      <p id="lintro"></p>
       <div class="row">
-        <button class="btn pri" onclick="startLQ(false)">✏️ Quiz completo</button>
-        <button class="btn" style="background:#7f1d1d;color:#fca5a5;border:0;border-radius:10px;padding:9px 13px;font-weight:700;font-size:.85rem;cursor:pointer" onclick="startLQ(true)">🔥 Solo difíciles</button>
-        <button class="btn blu" onclick="startFC()">🃏 Tarjetas</button>
-        <button class="btn sec" onclick="speak()">🔊 Escuchar</button>
+        <button class="btn pri" onclick="startLQ(false)"><i data-icon="pencil"></i>Quiz completo</button>
+        <button class="btn sec" onclick="startLQ(true)"><i data-icon="flame"></i>Solo difíciles</button>
+        <button class="btn sec" onclick="startFC()"><i data-icon="cards"></i>Tarjetas</button>
+        <button class="btn sec" id="listen" onclick="speak()"><i data-icon="volume"></i><span>Escuchar</span></button>
       </div>
-      <div class="st">1. Explicación fácil</div><div id="ldeep"></div>
-      <div class="st">2. Ejemplos de la vida real</div><div id="lexamples"></div>
-      <div class="st">3. Frases para no olvidar</div><ul id="lmemory" style="padding-left:16px;line-height:1.9"></ul>
-      <div class="st">4. Vocabulario clave</div><div id="lterms"></div>
-      <div class="st">5. ⚠️ Trampas del examen</div><div id="ltraps"></div>
+      <div class="topics">
+        <a href="#explain">Explicación</a><a href="#examples">Ejemplos</a><a href="#memory">Memoria</a><a href="#terms">Vocabulario</a><a href="#traps">Trampas</a>
+      </div>
+      <h3 id="explain">Explicación</h3><div id="ldeep"></div>
+      <h3 id="examples">Ejemplos de la vida real</h3><div id="lexamples"></div>
+      <h3 id="memory">Frases para recordar</h3><ul id="lmemory"></ul>
+      <h3 id="terms">Vocabulario clave</h3><div id="lterms"></div>
+      <h3 id="traps">Trampas del examen</h3><div id="ltraps"></div>
+      <div class="row">
+        <button class="btn pri" onclick="startLQ(false)">Quiz completo</button>
+        <button class="btn sec" id="mark-done" type="button"></button>
+        <button class="btn sec" id="next-lesson" type="button">Siguiente lección →</button>
+      </div>
     </div>
   </section>
   <section id="quiz" class="hidden">
@@ -241,10 +166,10 @@ th{color:#bfdbfe;}
         <span style="font-size:.8rem;color:var(--muted)" id="qcount"></span>
       </div>
       <div class="prog"><div class="bar" id="pbar"></div></div>
-      <span class="qnum" id="qnum"></span>
+      <div class="question-meta"><span id="qnum"></span><span id="difficulty"></span></div>
       <div class="qtext" id="qtext"></div>
       <div id="opts"></div>
-      <div class="fb hidden" id="fb"></div>
+      <div class="fb hidden" id="fb" role="status"></div>
       <div class="row"><button class="btn pri hidden" id="nxtbtn" onclick="nextQ()">Siguiente →</button></div>
     </div>
   </section>
@@ -254,8 +179,8 @@ th{color:#bfdbfe;}
         <button class="btn sec" onclick="openLesson(cur.id)">← Volver</button>
         <span style="font-size:.8rem;color:var(--muted)" id="fcount"></span>
       </div>
-      <h2 style="margin:12px 0 8px">🃏 Tarjetas de memoria</h2>
-      <div class="flash" id="fcard" onclick="flipF()"></div>
+      <h2 style="margin:12px 0 8px">Tarjetas de memoria</h2>
+      <button type="button" class="flash" id="fcard" onclick="flipF()" aria-pressed="false"><span class="faces"><span class="face"><b id="front"></b><small>Toca para ver la respuesta</small></span><span class="face back"><b id="back"></b><small>Toca para volver</small></span></span></button>
       <div class="row" style="justify-content:center;margin-top:12px">
         <button class="btn sec" onclick="prevF()">← Anterior</button>
         <button class="btn pri" onclick="nextF()">Siguiente →</button>
@@ -269,125 +194,101 @@ th{color:#bfdbfe;}
       <div class="ssub" id="ssub"></div>
       <div class="box" style="text-align:left"><p id="sadvice"></p></div>
       <div class="row" style="justify-content:center;margin-top:14px">
-        <button class="btn pri" onclick="goHome()">🏠 Inicio</button>
-        <button class="btn yel" onclick="reviewMistakes()">🔁 Repasar falladas</button>
+        <button class="btn pri" onclick="goHome()">Inicio</button>
+        <button class="btn yel" id="retry" onclick="reviewMistakes()">Repasar errores</button>
       </div>
     </div>
   </section>
   <section id="stats" class="hidden">
     <div class="card">
       <button class="btn sec" onclick="goHome()">← Volver</button>
-      <h2 style="margin:12px 0 10px">📊 Tu progreso</h2>
+      <h2>Mi progreso</h2>
+      <div class="row"><button class="btn pri" onclick="showSimulacroHistory()">Historial de simulacros</button><button class="btn sec" onclick="showLibrary()">Ver lecciones</button></div>
+      <h3>Historial de quizzes</h3>
       <div id="statsbox"></div>
-      <div class="row"><button class="btn red" onclick="clearStats()">🗑️ Borrar historial</button></div>
+      <button class="btn red" onclick="clearStats()">Borrar historial de quizzes</button>
     </div>
   </section>
-</div>
-
-  <!-- SIMULACRO SECTION -->
   <section id="simulacro-menu" class="hidden">
     <div class="card">
       <button class="btn sec" onclick="goHome()">← Volver</button>
-      <h2 style="margin:14px 0 8px;font-size:1.3rem">🎯 Simulacro Oficial 2-15 Florida</h2>
-      <p style="color:var(--muted);font-size:.88rem;margin-bottom:14px">Replica el formato del examen real del estado. 150 preguntas, 2 horas y 45 minutos. Necesitas el 70% (105 correctas) para aprobar.</p>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;">
-        <div class="box" style="text-align:center"><div style="font-size:2rem;font-weight:900;color:#a78bfa">150</div><div style="color:var(--muted);font-size:.8rem">Preguntas</div></div>
-        <div class="box" style="text-align:center"><div style="font-size:2rem;font-weight:900;color:#a78bfa">2:45</div><div style="color:var(--muted);font-size:.8rem">Horas límite</div></div>
-        <div class="box" style="text-align:center"><div style="font-size:2rem;font-weight:900;color:#22c55e">70%</div><div style="color:var(--muted);font-size:.8rem">Para aprobar</div></div>
-        <div class="box" style="text-align:center"><div style="font-size:2rem;font-weight:900;color:#f59e0b">20</div><div style="color:var(--muted);font-size:.8rem">Lecciones cubiertas</div></div>
+      <h2>Simulacro 2-15 Florida</h2>
+      <p>Elige cómo quieres entrenar. Tienes 2 h 45 min en ambos modos.</p>
+      <fieldset class="exam-choice">
+        <legend>Formato del simulacro</legend>
+        <label><input type="radio" name="format" value="exam" checked/>
+          <span><b>Modo examen · 165 preguntas</b><small>150 puntuables y 15 de prueba mezcladas. Verás los aciertos al terminar.</small></span>
+        </label>
+        <label><input type="radio" name="format" value="practice"/>
+          <span><b>Modo práctica · 150 preguntas</b><small>Recibe corrección inmediata y sigue tu porcentaje en vivo.</small></span>
+        </label>
+      </fieldset>
+      <div class="box">
+        <h4>Cómo se calcula tu nota</h4>
+        <p>Necesitas 105 de 150 aciertos (70%). Puedes cambiar tus respuestas. Al agotarse el tiempo se entrega el simulacro y las preguntas puntuables pendientes cuentan como errores.</p>
+        <p><a href="https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121003.pdf#page=33" target="_blank" rel="noopener">Temario de Pearson VUE ↗</a> · <a href="https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121000.pdf#page=14" target="_blank" rel="noopener">Guía del candidato ↗</a></p>
       </div>
-      <div class="box" style="margin:10px 0">
-        <h4>📋 Instrucciones del simulacro</h4>
-        <ul style="color:#e2e8f0;font-size:.85rem;padding-left:16px;line-height:1.8">
-          <li>Las 150 preguntas se seleccionan del banco unificado de Academia y Modo Trampa.</li>
-          <li>No se repiten hasta recorrer el banco completo; después comienza un ciclo nuevo.</li>
-          <li>El cronómetro corre desde que inicias — igual que el examen real.</li>
-          <li>Después de cada respuesta se actualiza el marcador de correctas e incorrectas.</li>
-          <li>Al terminar ves tu resultado, porcentaje y análisis por lección.</li>
-          <li>Puedes navegar entre preguntas y cambiar respuestas antes de terminar.</li>
-          <li>Si el tiempo se agota, el simulacro termina automáticamente.</li>
-        </ul>
+      <div class="row">
+        <button class="btn pri" onclick="launchSimulacro()">Iniciar simulacro</button>
+        <button class="btn sec" onclick="showSimulacroHistory()">Historial de simulacros</button>
       </div>
-      <div class="box" style="background:#0a1628;border-color:#4f46e5">
-        <h4 style="color:#a78bfa">⚠️ Antes de empezar</h4>
-        <p style="color:#c4b5fd;font-size:.85rem">Busca un lugar tranquilo, sin distracciones. El simulacro replica las condiciones del examen real. Tienes 1.1 minutos por pregunta en promedio.</p>
-      </div>
-      <div class="row" style="margin-top:14px">
-        <button class="btn" style="background:linear-gradient(135deg,#7c3aed,#4f46e5);color:#fff;font-weight:800;font-size:1rem;padding:14px 24px;" onclick="launchSimulacro()">🚀 Iniciar Simulacro</button>
-        <button class="btn sec" onclick="showSimulacroHistory()">📊 Historial de simulacros</button>
-      </div>
+      <p id="sim-bank-status" role="status"></p>
     </div>
   </section>
-
-  <!-- SIMULACRO EXAM SECTION -->
   <section id="simulacro-exam" class="hidden">
-    <div class="card" style="padding:14px">
-      <!-- Top bar -->
-      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px">
-        <div style="display:flex;align-items:center;gap:10px">
-          <span style="font-weight:800;color:#a78bfa;font-size:.9rem">🎯 Simulacro Oficial</span>
-          <span id="sim-q-count" style="font-size:.8rem;color:var(--muted)"></span>
-        </div>
-        <div style="display:flex;align-items:center;gap:10px">
-          <div id="sim-timer" style="background:#1a0a2e;border:2px solid #7c3aed;border-radius:10px;padding:6px 12px;font-weight:900;font-size:1rem;color:#a78bfa;font-variant-numeric:tabular-nums;min-width:80px;text-align:center">2:45:00</div>
-          <button class="btn red" onclick="confirmEndSimulacro()" style="font-size:.8rem;padding:7px 10px">Terminar</button>
-        </div>
+    <div class="card">
+      <div class="exam-top">
+        <b>Simulacro 2-15</b>
+        <time id="sim-timer">2:45:00</time>
+        <button class="btn red" onclick="confirmEndSimulacro()">Terminar</button>
       </div>
-      <!-- Progress bar -->
-      <div class="prog"><div class="bar" id="sim-pbar" style="background:linear-gradient(90deg,#7c3aed,#4f46e5)"></div></div>
-      <!-- Live score -->
-      <div id="sim-live-score" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0">
-        <div style="background:#052e16;border:1px solid #166534;border-radius:9px;padding:7px;text-align:center;color:#86efac;font-weight:800">✅ <span id="sim-correct">0</span><small style="display:block;font-size:.62rem;color:#bbf7d0">Correctas</small></div>
-        <div style="background:#450a0a;border:1px solid #991b1b;border-radius:9px;padding:7px;text-align:center;color:#fca5a5;font-weight:800">❌ <span id="sim-incorrect">0</span><small style="display:block;font-size:.62rem;color:#fecaca">Incorrectas</small></div>
-        <div style="background:#172554;border:1px solid #1d4ed8;border-radius:9px;padding:7px;text-align:center;color:#93c5fd;font-weight:800">📝 <span id="sim-answered-live">0</span><small style="display:block;font-size:.62rem;color:#bfdbfe">Respondidas</small></div>
-        <div style="background:#2e1065;border:1px solid #6d28d9;border-radius:9px;padding:7px;text-align:center;color:#c4b5fd;font-weight:800">📊 <span id="sim-percent">0%</span><small style="display:block;font-size:.62rem;color:#ddd6fe">Porcentaje</small></div>
+      <div class="prog"><div class="bar" id="sim-pbar"></div></div>
+      <div id="sim-live-score" hidden>
+        <div><b id="sim-correct">0</b>Correctas</div>
+        <div><b id="sim-incorrect">0</b>Incorrectas</div>
+        <div><b id="sim-answered-live">0</b>Respondidas</div>
+        <div><b id="sim-percent">0%</b>Porcentaje</div>
       </div>
-      <!-- Question navigator -->
-      <div id="sim-nav" style="display:flex;flex-wrap:wrap;gap:4px;margin:8px 0;max-height:80px;overflow-y:auto;padding:4px"></div>
-      <!-- Question -->
-      <div style="margin:12px 0">
-        <span id="sim-qnum" style="font-size:.72rem;color:var(--muted);font-weight:600;display:block;margin-bottom:4px"></span>
-        <div id="sim-qtext" style="font-size:1rem;font-weight:800;line-height:1.5;color:#f0f9ff;margin-bottom:12px"></div>
-        <div id="sim-opts"></div>
-      </div>
-      <!-- Navigation buttons -->
-      <div class="row" style="justify-content:space-between;margin-top:10px">
-        <button class="btn sec" id="sim-prev" onclick="simPrev()" style="font-size:.85rem">← Anterior</button>
-        <span id="sim-answered" style="font-size:.78rem;color:var(--muted);align-self:center"></span>
-        <button class="btn" id="sim-next" onclick="simNext()" style="background:#4f46e5;color:#fff;font-size:.85rem">Siguiente →</button>
+      <details class="navigator"><summary>Ver preguntas</summary><div id="sim-nav"></div></details>
+      <div class="exam-top"><span id="sim-qnum"></span><span id="sim-answered"></span></div>
+      <h3 id="sim-qtext" tabindex="-1"></h3>
+      <div id="sim-opts"></div>
+      <div class="row exam-actions">
+        <button class="btn sec" id="sim-prev" onclick="simPrev()">← Anterior</button>
+        <button class="btn pri" id="sim-next" onclick="simNext()">Siguiente →</button>
       </div>
     </div>
   </section>
-
-  <!-- SIMULACRO RESULT SECTION -->
   <section id="simulacro-result" class="hidden">
     <div class="card">
-      <h2 style="margin-bottom:6px;text-align:center">🎯 Resultado del Simulacro</h2>
-      <div id="sim-score-big" style="font-size:3.5rem;font-weight:900;text-align:center;margin:10px 0"></div>
-      <div id="sim-verdict" style="text-align:center;font-size:1.1rem;font-weight:800;margin-bottom:8px"></div>
-      <div id="sim-stats-grid" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0"></div>
-      <div id="sim-breakdown" style="margin:14px 0"></div>
-      <div id="sim-weak-areas" style="margin:10px 0"></div>
-      <div class="row" style="justify-content:center;margin-top:14px;flex-wrap:wrap">
-        <button class="btn pri" onclick="goHome()">🏠 Inicio</button>
-        <button class="btn" style="background:linear-gradient(135deg,#7c3aed,#4f46e5);color:#fff;" onclick="startSimulacro()">🔁 Nuevo Simulacro</button>
-        <button class="btn sec" onclick="showSimulacroHistory()">📊 Historial</button>
+      <h2>Resultado del simulacro</h2>
+      <strong id="sim-score-big"></strong>
+      <p id="sim-verdict"></p>
+      <div id="sim-stats-grid"></div>
+      <div class="row">
+        <button class="btn pri" id="review-sim">Repasar errores</button>
+        <button class="btn sec" onclick="goHome()">Inicio</button>
+        <button class="btn sec" onclick="startSimulacro()">Nuevo simulacro</button>
+        <button class="btn sec" onclick="showSimulacroHistory()">Historial</button>
       </div>
+      <h3>Resultados por tema</h3>
+      <div id="sim-breakdown"></div>
     </div>
   </section>
-
-  <!-- SIMULACRO HISTORY SECTION -->
   <section id="simulacro-history" class="hidden">
     <div class="card">
-      <div style="display:flex;align-items:center;justify-content:space-between">
-        <button class="btn sec" onclick="startSimulacro()">← Volver</button>
-        <h2>📊 Historial de Simulacros</h2>
-        <button class="btn red" onclick="clearSimHistory()" style="font-size:.78rem;padding:7px 10px">Borrar</button>
-      </div>
-      <div id="sim-history-content" style="margin-top:14px"></div>
+      <button class="btn sec" onclick="startSimulacro()">← Volver</button>
+      <h2>Historial de simulacros</h2>
+      <div id="sim-history-content"></div>
+      <button class="btn red" onclick="clearSimHistory()">Borrar historial de simulacros</button>
     </div>
   </section>
-<div class="footer"><strong>Academia Personal 2-15 Florida</strong><span>Herramienta independiente de preparación. Siempre revisa tu manual oficial para máxima exactitud.</span><a href="pro.html">Conocer Academia Pro →</a></div>
+</main>
+<footer class="footer">
+  <span>Academia 2-15 Florida · Preparación independiente</span>
+  <button id="play-intro" type="button">Ver introducción</button>
+  <a href="pro.html">Academia Pro ↗</a>
+</footer>
 <script>
 const L=[
 {id:1,title:"L1: Fundamentos del Seguro",intro:"Propósito del seguro, tipos de riesgo, aseguradoras y regulación en Florida.",
@@ -884,27 +785,10 @@ L[0].questions.push(
 
 let cur=null,Qs=[],qi=0,sc=0,mis=[],ans=false,FC=[],fi=0,fl=false;
 
-function hide(){["home","plan","lesson","quiz","flash","result","stats"].forEach(id=>document.getElementById(id).classList.add("hidden"));}
-function goHome(){hide();document.getElementById("home").classList.remove("hidden");renderGrid();}
-function renderGrid(){
-  const g=document.getElementById("grid");g.innerHTML="";
-  L.forEach(l=>{
-    const ready=!l.intro.includes("Próximamente");
-    const d=document.createElement("div");
-    d.className="lc"+(ready?"":" locked");
-    if(ready)d.onclick=()=>openLesson(l.id);
-    d.innerHTML=`<h3>${l.title}</h3><p>${l.intro}</p>
-    <span class="badge bg">${l.questions.length} preguntas</span>
-    <span class="badge bb">${l.terms.length} términos</span>
-    <span class="badge by">${l.memory.length} frases</span>
-    ${!ready?'<span class="badge br">Próximamente</span>':''}`;
-    g.appendChild(d);
-  });
-}
-function showPlan(){hide();document.getElementById("plan").classList.remove("hidden");}
 function openLesson(id){
   cur=L.find(x=>x.id===id);if(!cur)return;
-  hide();document.getElementById("lesson").classList.remove("hidden");
+  showSection("lesson");
+  studyRoute.visit(id);
   document.getElementById("ltitle").textContent=cur.title;
   document.getElementById("lintro").textContent=cur.intro;
   const dd=document.getElementById("ldeep");dd.innerHTML="";
@@ -916,7 +800,7 @@ function openLesson(id){
   const t=document.getElementById("lterms");t.innerHTML="";
   cur.terms.forEach(x=>{const d=document.createElement("div");d.className="term";d.innerHTML=`<b>${x[0]}</b><span>${x[1]}</span>`;t.appendChild(d);});
   const tr=document.getElementById("ltraps");tr.innerHTML="";
-  cur.traps.forEach(x=>{const d=document.createElement("div");d.className="trap";d.textContent="⚠️ "+x;tr.appendChild(d);});
+  cur.traps.forEach(x=>{const d=document.createElement("div");d.className="trap";d.textContent=x;tr.appendChild(d);});
 }
 function startLQ(hardOnly){
   const items=hardOnly?cur.questions.filter(q=>q.d===3):cur.questions;
@@ -924,7 +808,7 @@ function startLQ(hardOnly){
   const cleanItems=window.QUESTION_ROTATION
     ? window.QUESTION_ROTATION.dedupePrompts(items)
     : [...items];
-  startQuiz(cleanItems,cur.title+(hardOnly?" — Solo difíciles":""));
+  startQuiz(cleanItems,cur.title+(hardOnly?" — Solo difíciles":""),hardOnly ? null : cur.id);
 }
 function startMixed(){
   let all=[];L.filter(l=>!l.intro.includes("Próximamente")).forEach(l=>l.questions.forEach(q=>all.push({...q})));
@@ -936,17 +820,22 @@ function startMixed(){
         shuffleOptions:false
       })
     : shuffle(all).slice(0,Math.min(35,all.length));
-  startQuiz(selected,"Examen mixto — 10 lecciones");
+  startQuiz(selected,"Examen mixto");
 }
-function startQuiz(items,title){
+let quizLesson=null;
+function startQuiz(items,title,lessonId=null){
+  quizLesson=lessonId;
   Qs=shuffle(items);qi=0;sc=0;mis=[];ans=false;
-  hide();document.getElementById("quiz").classList.remove("hidden");
+  showSection("quiz");
   document.getElementById("qtitle").textContent=title;showQ();
 }
 function showQ(){
   ans=false;const q=Qs[qi];
-  const dl=q.d===3?'<span style="background:#7f1d1d;color:#fca5a5;font-size:.68rem;font-weight:700;padding:2px 6px;border-radius:999px;margin-left:6px">DIFÍCIL</span>':q.d===2?'<span style="background:#78350f;color:#fde68a;font-size:.68rem;font-weight:700;padding:2px 6px;border-radius:999px;margin-left:6px">MEDIO</span>':'<span style="background:#064e3b;color:#bbf7d0;font-size:.68rem;font-weight:700;padding:2px 6px;border-radius:999px;margin-left:6px">BÁSICO</span>';
-  document.getElementById("qtext").innerHTML=q.q+dl;
+  const level=document.getElementById("difficulty");
+  level.dataset.level=q.d;
+  level.textContent=q.d===3?"DIFÍCIL":q.d===2?"MEDIO":"BÁSICO";
+  document.getElementById("qtext").textContent=q.q;
+  window.scrollTo(0,0);
   document.getElementById("qnum").textContent=`Pregunta ${qi+1} de ${Qs.length}`;
   document.getElementById("qcount").textContent=`${qi+1}/${Qs.length}`;
   document.getElementById("pbar").style.width=`${(qi/Qs.length)*100}%`;
@@ -955,353 +844,224 @@ function showQ(){
   const o=document.getElementById("opts");o.innerHTML="";
   q.o.forEach((opt,i)=>{
     const b=document.createElement("button");b.className="opt";
-    b.textContent=String.fromCharCode(65+i)+") "+opt;
+    b.dataset.letter=String.fromCharCode(65+i);
+    b.textContent=opt;
     b.onclick=()=>pick(i,b);o.appendChild(b);
   });
 }
 function pick(i,btn){
   if(ans)return;ans=true;const q=Qs[qi];
-  document.querySelectorAll(".opt").forEach(b=>b.onclick=null);
-  document.querySelectorAll(".opt")[q.a].classList.add("correct");
+  document.querySelectorAll("#opts .opt").forEach(b=>b.disabled=true);
+  document.querySelectorAll("#opts .opt")[q.a].classList.add("correct");
   if(i!==q.a){btn.classList.add("wrong");mis.push(q);}else sc++;
   const fb=document.getElementById("fb");
-  fb.innerHTML=(i===q.a?"✅ <b>Correcto.</b> ":"❌ <b>Incorrecto.</b> ")+q.e;
-  fb.classList.remove("hidden");
+  fb.className="fb "+(i===q.a?"correct":"wrong");
+  const label=document.createElement("b");
+  label.textContent=i===q.a?"Correcto.":"Incorrecto.";
+  fb.replaceChildren(label," "+(q.e||""));
+  document.getElementById("pbar").style.width=((qi+1)/Qs.length*100)+"%";
   document.getElementById("nxtbtn").classList.remove("hidden");
 }
 function nextQ(){qi++;if(qi>=Qs.length)finish();else showQ();}
 function finish(){
   document.getElementById("pbar").style.width="100%";
-  hide();document.getElementById("result").classList.remove("hidden");
+  showSection("result");
   const p=Math.round((sc/Qs.length)*100);
-  const em=p>=85?"🎉":p>=70?"💪":"📚";
-  document.getElementById("spct").textContent=em+" "+p+"%";
+  document.getElementById("spct").textContent=p+"%";
   document.getElementById("ssub").textContent=sc+" de "+Qs.length+" correctas";
   document.getElementById("sadvice").textContent=p>=85?"Excelente. Sigue practicando para mantener la memoria.":p>=70?"Buen avance. Estás en zona de aprobación. Repasa lo que fallaste.":"Todavía falta. Repite la explicación, los ejemplos y el quiz antes de avanzar.";
+  document.getElementById("retry").hidden=!mis.length;
+  if(quizLesson) studyRoute.complete(quizLesson,true);
   saveS(p,Qs.length);
 }
-function reviewMistakes(){if(!mis.length){alert("¡No tuviste fallos!");return;}startQuiz(mis,"Repaso de falladas");}
+function reviewMistakes(){if(!mis.length)return;startQuiz(mis,"Repaso de falladas");}
 function startFC(){
   FC=[];
-  cur.memory.forEach(m=>FC.push({f:"Completa esta frase:",b:m}));
+  cur.memory.forEach(phrase=>{
+    const words=phrase.trim().split(/\s+/);
+    const clue=words.slice(0,Math.max(1,Math.floor(words.length/2))).join(" ");
+    FC.push({f:clue+" …",b:phrase});
+  });
   cur.terms.forEach(t=>FC.push({f:t[0],b:t[1]}));
   fi=0;fl=false;
-  hide();document.getElementById("flash").classList.remove("hidden");showF();
+  showSection("flash");showF();
 }
 function showF(){
-  const c=document.getElementById("fcard");
-  document.getElementById("fcount").textContent=`Tarjeta ${fi+1} de ${FC.length}`;
-  c.className="flash"+(fl?" back":"");
-  c.innerHTML=`<span>${fl?FC[fi].b:FC[fi].f}</span><small>${fl?"Toca para siguiente":"Toca para ver la respuesta"}</small>`;
+  const card=document.getElementById("fcard");
+  document.getElementById("fcount").textContent="Tarjeta "+(fi+1)+" de "+FC.length;
+  document.getElementById("front").textContent=FC[fi].f;
+  document.getElementById("back").textContent=FC[fi].b;
+  fl=false;
+  card.setAttribute("aria-pressed","false");
+  card.querySelector(".face").setAttribute("aria-hidden","false");
+  card.querySelector(".back").setAttribute("aria-hidden","true");
 }
-function flipF(){fl=!fl;showF();}
-function nextF(){fi=(fi+1)%FC.length;fl=false;showF();}
-function prevF(){fi=(fi-1+FC.length)%FC.length;fl=false;showF();}
+function flipF(){
+  fl=!fl;
+  document.getElementById("fcard").setAttribute("aria-pressed",String(fl));
+  document.querySelector("#fcard .face").setAttribute("aria-hidden",String(fl));
+  document.querySelector("#fcard .back").setAttribute("aria-hidden",String(!fl));
+}
+function nextF(){fi=(fi+1)%FC.length;showF();}
+function prevF(){fi=(fi-1+FC.length)%FC.length;showF();}
 function speak(){
-  if(!cur)return;
-  const t=cur.title+". "+cur.deep.join(". ")+". Frases para memorizar: "+cur.memory.join(". ");
-  const u=new SpeechSynthesisUtterance(t);u.lang="es-US";u.rate=0.88;
-  speechSynthesis.cancel();speechSynthesis.speak(u);
+  if(!cur || !window.speechSynthesis)return;
+  if(speechSynthesis.speaking){
+    speechSynthesis.cancel();
+    return;
+  }
+  const text=["ltitle","ldeep","lmemory"].map(id=>document.getElementById(id).innerText).join(". ");
+  const voice=new SpeechSynthesisUtterance(text);
+  voice.lang=document.documentElement.lang==="en"?"en-US":"es-US";
+  voice.rate=0.9;
+  const label=document.querySelector("#listen span");
+  const reset=()=>{label.textContent="Escuchar";};
+  voice.onend=reset;
+  voice.onerror=reset;
+  label.textContent="Detener";
+  speechSynthesis.speak(voice);
 }
-function saveS(p,total){try{const s=JSON.parse(localStorage.getItem("a215v2")||"[]");s.push({d:new Date().toLocaleDateString("es"),p,total});localStorage.setItem("a215v2",JSON.stringify(s.slice(-80)));}catch(e){}}
+
+function readHistory(key){
+  try{
+    const list=JSON.parse(localStorage.getItem(key)||"[]");
+    if(Array.isArray(list))return list.filter(row=>row && typeof row==="object");
+  }catch{}
+  return [];
+}
+
+function saveAcademiaAttempt(key,entry,limit){
+  const list=readHistory(key);
+  list.push(entry);
+  try{
+    localStorage.setItem(key,JSON.stringify(list.slice(-limit)));
+  }catch{
+    document.getElementById("save-warning").hidden=false;
+  }
+}
+
+function saveS(p,total){
+  saveAcademiaAttempt("a215v2",{d:new Date().toLocaleDateString("es"),p,total,lessonId:quizLesson},80);
+}
+
+function renderHistory(target,attempts,exam){
+  const node=document.getElementById(target);
+  node.replaceChildren();
+  if(!attempts.length){
+    node.textContent=exam?"Aún no hay simulacros completados.":"Completa un quiz para ver tu primer resultado.";
+    return;
+  }
+  const scores=attempts.map(row=>Number(exam?row.pct:row.p)||0);
+  const average=Math.round(scores.reduce((a,b)=>a+b,0)/scores.length);
+  const summary=document.createElement("div");
+  summary.className="box";
+  const avgLabel=document.createElement("b");
+  avgLabel.textContent="Promedio";
+  summary.append(avgLabel," "+average+"% · "+attempts.length+" ");
+  const unit=document.createElement("span");
+  unit.textContent=exam?"Simulacros":"Quizzes";
+  summary.append(unit);
+  node.append(summary);
+  const table=document.createElement("table");
+  const header=table.createTHead().insertRow();
+  const columns=exam?["Fecha","Resultado","Aciertos","Tiempo","Modo"]:["Fecha","Resultado","Preguntas"];
+  for(const title of columns){
+    const th=document.createElement("th");
+    th.textContent=title;
+    header.append(th);
+  }
+  const body=table.createTBody();
+  for(const item of attempts.reverse()){
+    const row=body.insertRow();
+    const pct=Number(exam?item.pct:item.p)||0;
+    row.insertCell().textContent=exam?item.date:item.d;
+    const score=row.insertCell();
+    score.textContent=pct+"%";
+    score.className=pct>=70?"success":"fail";
+    row.insertCell().textContent=exam?item.correct+"/"+item.total:item.total;
+    if(exam){
+      row.insertCell().textContent=(item.timedOut?"⏱ ":"")+(item.timeStr||"—");
+      row.insertCell().textContent=item.mode==="exam"?"Examen":"Práctica";
+    }
+  }
+  node.append(table);
+}
+
 function showStats(){
-  hide();document.getElementById("stats").classList.remove("hidden");
-  try{
-    const s=JSON.parse(localStorage.getItem("a215v2")||"[]");
-    let html="";
-    if(!s.length){html="<p style='color:var(--muted)'>Aún no hay progreso. Haz un quiz primero.</p>";}
-    else{
-      const avg=Math.round(s.reduce((a,b)=>a+b.p,0)/s.length);
-      html=`<div class="box"><h4>Promedio general: ${avg}%</h4><p>Total de quizzes: ${s.length}</p></div><table><tr><th>Fecha</th><th>Resultado</th><th>Preguntas</th></tr>`;
-      s.slice().reverse().forEach(r=>html+=`<tr><td>${r.d}</td><td style="color:${r.p>=70?'var(--green)':'var(--red)'}">${r.p}%</td><td>${r.total}</td></tr>`);
-      html+="</table>";
-    }
-    document.getElementById("statsbox").innerHTML=html;
-  }catch(e){document.getElementById("statsbox").innerHTML="<p style='color:var(--muted)'>Error al cargar.</p>";}
+  showSection("stats");
+  renderHistory("statsbox",readHistory("a215v2"),false);
 }
-function clearStats(){if(confirm("¿Borrar todo el historial?"))try{localStorage.removeItem("a215v2");}catch(e){}showStats();}
-function shuffle(a){return a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);}
-renderGrid();
-
-
-// ============================================================
-// SIMULACRO OFICIAL — 150 preguntas, 2h 45min
-// ============================================================
-let simQs=[], simAnswers=[], simCurrent=0, simTimer=null, simTimeLeft=165*60, simRunning=false;
-
-function hide(){["home","plan","lesson","quiz","flash","result","stats",
-  "simulacro-menu","simulacro-exam","simulacro-result","simulacro-history"
-  ].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.add("hidden")});}
-
-function startSimulacro(){hide();document.getElementById("simulacro-menu").classList.remove("hidden");}
-
-function launchSimulacro(){
-  // Gather all questions from all lessons (non-próximamente)
-  let pool=[];
-  L.filter(l=>!l.intro.includes("Próximamente")).forEach(l=>{
-    l.questions.forEach(q=>pool.push({...q, lessonId:l.id, lessonTitle:l.title}));
-  });
-  // Shuffle and take 150
-  pool=shuffle(pool);
-  simQs=pool.slice(0,Math.min(150,pool.length));
-  simAnswers=new Array(simQs.length).fill(null);
-  simCurrent=0;
-  simTimeLeft=165*60; // 2h 45min in seconds
-  simRunning=true;
-  hide();
-  document.getElementById("simulacro-exam").classList.remove("hidden");
-  renderSimQ();
-  renderSimNav();
-  startSimTimer();
-}
-
-function startSimTimer(){
-  if(simTimer)clearInterval(simTimer);
-  simTimer=setInterval(()=>{
-    if(!simRunning)return;
-    simTimeLeft--;
-    updateTimerDisplay();
-    if(simTimeLeft<=0){
-      clearInterval(simTimer);
-      simRunning=false;
-      finishSimulacro(true);
-    }
-    // Warning colors
-    const el=document.getElementById("sim-timer");
-    if(el){
-      if(simTimeLeft<300)el.style.color="#ef4444"; // Red under 5min
-      else if(simTimeLeft<1800)el.style.color="#f59e0b"; // Yellow under 30min
-    }
-  },1000);
-}
-
-function updateTimerDisplay(){
-  const h=Math.floor(simTimeLeft/3600);
-  const m=Math.floor((simTimeLeft%3600)/60);
-  const s=simTimeLeft%60;
-  const el=document.getElementById("sim-timer");
-  if(el)el.textContent=(h>0?h+":":"")+(m<10&&h>0?"0":"")+m+":"+(s<10?"0":"")+s;
-}
-
-function renderSimQ(){
-  const q=simQs[simCurrent];
-  if(!q)return;
-  const total=simQs.length;
-  document.getElementById("sim-qnum").textContent=`Pregunta ${simCurrent+1} de ${total}`;
-  document.getElementById("sim-q-count").textContent=`${simCurrent+1}/${total}`;
-  document.getElementById("sim-pbar").style.width=`${((simCurrent+1)/total)*100}%`;
-  // Question text — no difficulty badge during exam (just like real exam)
-  document.getElementById("sim-qtext").textContent=q.q;
-  // Options
-  const opts=document.getElementById("sim-opts");
-  opts.innerHTML="";
-  q.o.forEach((opt,i)=>{
-    const btn=document.createElement("button");
-    btn.className="opt";
-    btn.textContent=String.fromCharCode(65+i)+") "+opt;
-    // Highlight if already answered
-    if(simAnswers[simCurrent]===i){
-      const isCorrect=i===q.a;
-      btn.style.borderColor=isCorrect?"#22c55e":"#ef4444";
-      btn.style.background=isCorrect?"#052e16":"#450a0a";
-    }
-    btn.onclick=()=>simPick(i);
-    opts.appendChild(btn);
-  });
-  // Update live score and answered count
-  const answered=simAnswers.filter(a=>a!==null).length;
-  const correct=simAnswers.reduce((n,a,idx)=>n+(a!==null&&a===simQs[idx].a?1:0),0);
-  const incorrect=answered-correct;
-  const percent=answered?Math.round((correct/answered)*100):0;
-  document.getElementById("sim-answered").textContent=`${answered} de ${total} respondidas`;
-  document.getElementById("sim-correct").textContent=correct;
-  document.getElementById("sim-incorrect").textContent=incorrect;
-  document.getElementById("sim-answered-live").textContent=answered;
-  document.getElementById("sim-percent").textContent=percent+"%";
-  // Prev/next buttons
-  document.getElementById("sim-prev").disabled=simCurrent===0;
-  const nextBtn=document.getElementById("sim-next");
-  nextBtn.textContent=simCurrent===total-1?"🏁 Terminar":"Siguiente →";
-  nextBtn.onclick=simCurrent===total-1?()=>confirmEndSimulacro():simNext;
-}
-
-function simPick(i){
-  simAnswers[simCurrent]=i;
-  renderSimQ();
-  renderSimNav();
-}
-
-function simNext(){if(simCurrent<simQs.length-1){simCurrent++;renderSimQ();renderSimNav();}}
-function simPrev(){if(simCurrent>0){simCurrent--;renderSimQ();renderSimNav();}}
-
-function renderSimNav(){
-  const nav=document.getElementById("sim-nav");
-  if(!nav)return;
-  nav.innerHTML="";
-  simQs.forEach((_,i)=>{
-    const btn=document.createElement("button");
-    btn.style.cssText=`width:28px;height:28px;border-radius:6px;border:0;cursor:pointer;font-size:.7rem;font-weight:700;transition:.1s;`;
-    const answered=simAnswers[i]!==null;
-    const current=i===simCurrent;
-    if(current)btn.style.background="#7c3aed",btn.style.color="#fff";
-    else if(answered&&simAnswers[i]===simQs[i].a)btn.style.background="#166534",btn.style.color="#dcfce7";
-    else if(answered)btn.style.background="#991b1b",btn.style.color="#fee2e2";
-    else btn.style.background="#1e293b",btn.style.color="#64748b";
-    btn.textContent=i+1;
-    btn.onclick=()=>{simCurrent=i;renderSimQ();renderSimNav();};
-    nav.appendChild(btn);
-  });
-}
-
-function confirmEndSimulacro(){
-  const answered=simAnswers.filter(a=>a!==null).length;
-  const unanswered=simQs.length-answered;
-  if(unanswered>0){
-    if(!confirm(`Tienes ${unanswered} pregunta(s) sin responder. ¿Terminar de todas formas?`))return;
-  }
-  simRunning=false;
-  if(simTimer)clearInterval(simTimer);
-  finishSimulacro(false);
-}
-
-function finishSimulacro(timedOut){
-  let correct=0;
-  // Analysis by lesson
-  const lessonStats={};
-  simQs.forEach((q,i)=>{
-    const lid=q.lessonId;
-    if(!lessonStats[lid])lessonStats[lid]={title:q.lessonTitle,correct:0,total:0};
-    lessonStats[lid].total++;
-    if(simAnswers[i]===q.a){correct++;lessonStats[lid].correct++;}
-  });
-  const pct=Math.round((correct/simQs.length)*100);
-  const passed=pct>=70;
-  const timeUsed=165*60-simTimeLeft;
-  const th=Math.floor(timeUsed/3600);
-  const tm=Math.floor((timeUsed%3600)/60);
-  const ts=timeUsed%60;
-  const timeStr=(th>0?th+"h ":"")+tm+"min "+ts+"seg";
-  // Save to history
-  saveSimHistory({date:new Date().toLocaleDateString("es"),pct,correct,total:simQs.length,passed,timeStr,timedOut,lessonStats});
-  // Show results
-  hide();
-  document.getElementById("simulacro-result").classList.remove("hidden");
-  // Big score
-  const scoreEl=document.getElementById("sim-score-big");
-  scoreEl.textContent=(passed?"✅ ":"❌ ")+pct+"%";
-  scoreEl.style.color=passed?"#22c55e":"#ef4444";
-  // Verdict
-  const verdictEl=document.getElementById("sim-verdict");
-  if(timedOut)verdictEl.innerHTML='<span style="color:#f59e0b">⏰ Tiempo agotado — '+correct+" de "+simQs.length+" correctas</span>";
-  else verdictEl.innerHTML=passed?'<span style="color:#22c55e">APROBADO 🎉 — '+correct+' de '+simQs.length+' correctas</span>':'<span style="color:#ef4444">NO APROBADO — '+correct+' de '+simQs.length+' correctas · Necesitas '+Math.ceil(simQs.length*0.7)+'</span>';
-  // Stats grid
-  document.getElementById("sim-stats-grid").innerHTML=
-    `<div class="box" style="text-align:center"><div style="font-size:1.6rem;font-weight:900;color:#22c55e">${correct}</div><div style="color:var(--muted);font-size:.78rem">Correctas</div></div>
-     <div class="box" style="text-align:center"><div style="font-size:1.6rem;font-weight:900;color:#ef4444">${simQs.length-correct}</div><div style="color:var(--muted);font-size:.78rem">Incorrectas</div></div>
-     <div class="box" style="text-align:center"><div style="font-size:1.6rem;font-weight:900;color:#a78bfa">${timeStr}</div><div style="color:var(--muted);font-size:.78rem">Tiempo usado</div></div>`;
-  // Breakdown by lesson
-  const breakdown=Object.entries(lessonStats).sort((a,b)=>{
-    const pa=a[1].correct/a[1].total;
-    const pb=b[1].correct/b[1].total;
-    return pa-pb; // Worst first
-  });
-  let bhtml='<div class="st" style="margin-top:16px">📚 Resultado por lección</div>';
-  breakdown.forEach(([lid,stat])=>{
-    const p=Math.round((stat.correct/stat.total)*100);
-    const color=p>=80?"#22c55e":p>=70?"#f59e0b":"#ef4444";
-    const icon=p>=80?"✅":p>=70?"⚠️":"❌";
-    bhtml+=`<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #1e3a5f">
-      <span style="font-size:.82rem;flex:1;color:#e2e8f0">${icon} ${stat.title.replace(/^L\d+: /,"")}</span>
-      <span style="font-weight:700;color:${color};font-size:.88rem;min-width:45px;text-align:right">${stat.correct}/${stat.total} (${p}%)</span>
-      <div style="width:60px;height:6px;background:#273449;border-radius:999px;overflow:hidden"><div style="height:100%;width:${p}%;background:${color}"></div></div>
-    </div>`;
-  });
-  document.getElementById("sim-breakdown").innerHTML=bhtml;
-  // Weak areas advice
-  const weak=breakdown.filter(([,s])=>s.correct/s.total<0.7);
-  if(weak.length>0){
-    document.getElementById("sim-weak-areas").innerHTML=
-      `<div class="box" style="border-color:#ef4444;background:#1a0505">
-        <h4 style="color:#fca5a5">🎯 Áreas a reforzar (menos del 70%)</h4>
-        <ul style="padding-left:16px;color:#fecaca;font-size:.84rem;line-height:1.8">
-          ${weak.map(([,s])=>`<li>${s.title.replace(/^L\d+: /,"")}: ${Math.round(s.correct/s.total*100)}%</li>`).join("")}
-        </ul>
-        <p style="color:#fca5a5;font-size:.82rem;margin-top:8px">Repasa esas lecciones antes de hacer otro simulacro.</p>
-      </div>`;
-  } else {
-    document.getElementById("sim-weak-areas").innerHTML=
-      `<div class="box" style="border-color:#22c55e"><p style="color:#bbf7d0;font-size:.85rem">💪 Excelente — todas las lecciones por encima del 70%. Sigue practicando para mantener el nivel.</p></div>`;
-  }
-}
-
-function saveSimHistory(data){
-  try{
-    const h=JSON.parse(localStorage.getItem("sim215")||"[]");
-    h.push(data);
-    localStorage.setItem("sim215",JSON.stringify(h.slice(-20)));
-  }catch(e){}
-}
-
 function showSimulacroHistory(){
-  hide();
-  document.getElementById("simulacro-history").classList.remove("hidden");
-  try{
-    const h=JSON.parse(localStorage.getItem("sim215")||"[]");
-    if(!h.length){
-      document.getElementById("sim-history-content").innerHTML='<p style="color:var(--muted)">Aún no tienes simulacros completados.</p>';
-      return;
-    }
-    let html2='<table><tr><th>Fecha</th><th>Resultado</th><th>Correctas</th><th>Tiempo</th><th>Estado</th></tr>';
-    h.slice().reverse().forEach(r=>{
-      const color=r.passed?"var(--green)":"var(--red)";
-      const status=r.timedOut?"⏰ Tiempo":"✓ Completado";
-      html2+=`<tr>
-        <td style="font-size:.8rem">${r.date}</td>
-        <td style="color:${color};font-weight:700">${r.pct}%</td>
-        <td style="font-size:.82rem">${r.correct}/${r.total}</td>
-        <td style="font-size:.8rem">${r.timeStr||"-"}</td>
-        <td style="font-size:.78rem;color:${r.timedOut?"#f59e0b":"var(--muted)"}">${status}</td>
-      </tr>`;
-    });
-    html2+="</table>";
-    // Average
-    const avg=Math.round(h.reduce((a,b)=>a+b.pct,0)/h.length);
-    const passed=h.filter(x=>x.passed).length;
-    html2=`<div class="box" style="margin-bottom:12px">
-      <div style="display:flex;gap:20px;justify-content:center;flex-wrap:wrap">
-        <div style="text-align:center"><div style="font-size:1.8rem;font-weight:900;color:#a78bfa">${h.length}</div><div style="color:var(--muted);font-size:.78rem">Simulacros</div></div>
-        <div style="text-align:center"><div style="font-size:1.8rem;font-weight:900;color:#22c55e">${avg}%</div><div style="color:var(--muted);font-size:.78rem">Promedio</div></div>
-        <div style="text-align:center"><div style="font-size:1.8rem;font-weight:900;color:#f59e0b">${passed}/${h.length}</div><div style="color:var(--muted);font-size:.78rem">Aprobados</div></div>
-      </div>
-    </div>`+html2;
-    document.getElementById("sim-history-content").innerHTML=html2;
-  }catch(e){document.getElementById("sim-history-content").innerHTML="<p>Error al cargar historial.</p>";}
+  showSection("simulacro-history");
+  renderHistory("sim-history-content",readHistory("sim215"),true);
 }
-
+function clearStats(){
+  if(confirm(translateUI("¿Borrar el historial de quizzes?"))){
+    localStorage.removeItem("a215v2");
+    showStats();
+  }
+}
 function clearSimHistory(){
-  if(confirm("¿Borrar todo el historial de simulacros?"))
-    try{localStorage.removeItem("sim215");showSimulacroHistory();}catch(e){}
+  if(confirm(translateUI("¿Borrar el historial de simulacros?"))){
+    localStorage.removeItem("sim215");
+    showSimulacroHistory();
+  }
+}
+function shuffle(items){
+  const copy=items.slice();
+  for(let i=copy.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [copy[i],copy[j]]=[copy[j],copy[i]];
+  }
+  return copy;
+}
+function translateUI(message){
+  return window.ACADEMIA_I18N?.t(message) || message;
 }
 
-// Fix goHome to also stop simulacro timer
-const _origGoHome=goHome;
-function goHome(){
-  if(simTimer){clearInterval(simTimer);simTimer=null;simRunning=false;}
-  hide();
-  document.getElementById("home").classList.remove("hidden");
-  renderGrid();
+function showSection(id,tab){
+  window.speechSynthesis?.cancel();
+  document.querySelectorAll(".wrap > section").forEach(section=>{
+    section.classList.toggle("hidden",section.id!==id);
+  });
+  const isExam=id==="simulacro-exam";
+  document.body.classList.toggle("exam-zen",isExam);
+  const active=tab || (id.startsWith("simulacro")?"simulacro":
+    ["lesson","flash","plan"].includes(id)?"lesson":
+    ["quiz","result","training-30"].includes(id)?"practice":id);
+  document.querySelectorAll("[data-tab]").forEach(button=>{
+    if(button.dataset.tab===active)button.setAttribute("aria-current","page");
+    else button.removeAttribute("aria-current");
+  });
+  window.scrollTo(0,0);
+  document.dispatchEvent(new CustomEvent("academia:view",{detail:id}));
 }
-
+function goHome(){showSection("home");}
+function showPlan(){showSection("plan");}
+function startSimulacro(){
+  showSection("simulacro-menu");
+  prepareSimulation();
+}
+function showLibrary(){
+  showSection("home","lesson");
+  document.getElementById("library").scrollIntoView();
+}
+function showPractice(){
+  showSection("home","practice");
+  document.getElementById("practice").scrollIntoView();
+}
+function showChallenges(){
+  showSection("home","practice");
+  document.getElementById("challenges").scrollIntoView();
+}
 </script>
-
 <script src="question-rotation.js?v=20260811-1"></script>
 <script src="pk-option-quality.js?v=20260812-1"></script>
-<script src="simulacro-upgrade.js?v=20260812-1"></script>
-<script src="ui-modern.js?v=20260811-1"></script>
-<script src="training-30.js?v=20260812-1"></script>
-<script src="academia-pro.js?v=20260809-1"></script>
-<script src="orbital-hero.js?v=20260811-5"></script>
-<script src="interaction-fx.js?v=20260810-1"></script>
-<script src="academia-i18n.js?v=20260901-1"></script>
+<script src="simulacro-upgrade.js?v=20261214"></script>
+<script src="ui-modern.js?v=20261214"></script>
+<script src="training-30.js?v=20261214"></script>
+<script src="academia-pro.js?v=20261214"></script>
+<script src="motion.js?v=20261214" defer></script>
+<script src="academia-i18n.js?v=20261214"></script>
 </body>
 </html>

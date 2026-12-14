@@ -172,8 +172,14 @@ h1.title-gold{background:linear-gradient(180deg,var(--gold-light),var(--gold-dee
 <link rel="stylesheet" href="pearson-modern.css?v=20260725-2"/>
 <link rel="stylesheet" href="interaction-fx.css?v=20260810-1"/>
 <link rel="stylesheet" href="academia-i18n.css?v=20260901-1"/>
+<link rel="stylesheet" href="practice.css?v=20261214"/>
 </head>
 <body>
+<div class="practice-head">
+  <a href="index.html">← Academia 2-15</a>
+  <button id="show-intro">Ver introducción</button>
+  <div class="practice-tools"></div>
+</div>
 
 <!-- ===== SPRITE DE ICONOS SVG DORADOS ===== -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -229,9 +235,9 @@ h2 .ic{width:1.1em;height:1.1em;margin-right:.35em;vertical-align:-.18em}
 </style>
 
 <!-- PANTALLA DE INICIO -->
-<div id="splash">
+<div id="splash" hidden>
   <div style="position:relative;display:flex;align-items:center;justify-content:center">
-    <img src="escudo-215.png" class="splash-shield" alt="Academia 2-15 Florida"/>
+    <img loading="lazy" src="escudo-215.png" class="splash-shield" alt="Academia 2-15 Florida"/>
     <div class="splash-glow"></div>
   </div>
   <div class="splash-title">Academia 2-15 Florida</div>
@@ -246,13 +252,13 @@ h2 .ic{width:1.1em;height:1.1em;margin-right:.35em;vertical-align:-.18em}
 <aside class="pk-sidebar" aria-label="Navegación de Modo Trampa">
   <div class="pk-sidebar-mark">2·15</div>
   <h2>Modo Trampa</h2>
-  <p class="pk-sidebar-sub">Entrenamiento avanzado · 1,106 preguntas verificadas</p>
+  <p class="pk-sidebar-sub">Entrenamiento avanzado</p>
   <span class="pk-nav-label">Navegación</span>
   <nav class="pk-nav">
     <button type="button" class="active" onclick="document.getElementById('stats-panel').scrollIntoView({behavior:'smooth'})"><svg class="ic"><use href="#ic-home"/></svg>Inicio</button>
     <button type="button" onclick="document.getElementById('pk-weak').scrollIntoView({behavior:'smooth'})"><svg class="ic"><use href="#ic-fire"/></svg>Áreas débiles</button>
     <button type="button" onclick="document.getElementById('pk-retos').scrollIntoView({behavior:'smooth'})"><svg class="ic"><use href="#ic-target"/></svg>Retos de 30</button>
-    <button type="button" onclick="document.getElementById('pk-exam').scrollIntoView({behavior:'smooth'})"><svg class="ic"><use href="#ic-bolt"/></svg>Examen real</button>
+    <button type="button" onclick="document.getElementById('pk-exam').scrollIntoView({behavior:'smooth'})"><svg class="ic"><use href="#ic-bolt"/></svg>Práctica mixta</button>
     <button type="button" onclick="document.getElementById('pk-areas').scrollIntoView({behavior:'smooth'})"><svg class="ic"><use href="#ic-scroll"/></svg>Por área</button>
   </nav>
   <div class="pk-sidebar-foot"><a href="index.html">← Volver a Academia 2-15</a></div>
@@ -261,10 +267,8 @@ h2 .ic{width:1.1em;height:1.1em;margin-right:.35em;vertical-align:-.18em}
 <!-- HOME -->
 <div id="home">
   <div class="brand" style="padding:14px 0 6px">
-    <img src="escudo-215.png" alt="Academia 2-15 Florida"/>
     <h1 class="title-gold" style="margin-top:10px">Modo Trampa</h1>
-    <p class="muted" style="margin-bottom:4px">Entrenador por conceptos — no memorización</p>
-    <p class="muted" style="font-size:.78rem">Cada concepto aparece con redacciones distintas,<br>sinónimos y distractores que parecen correctos</p>
+    <p class="muted">Reconoce el mismo concepto en preguntas con palabras distintas.</p>
   </div>
 
   <div class="card" id="stats-panel" style="border-color:#334155">
@@ -300,16 +304,16 @@ h2 .ic{width:1.1em;height:1.1em;margin-right:.35em;vertical-align:-.18em}
   </div>
 
   <div class="card" id="pk-pilot" style="border-color:#059669;background:linear-gradient(180deg,rgba(5,150,105,.08),transparent)">
-    <h2 style="color:#34d399"><svg class="ic"><use href="#ic-target"/></svg>🧪 Killer Pilot — Lote nuevo (piloto)</h2>
+    <h2 style="color:#34d399"><svg class="ic"><use href="#ic-target"/></svg>Pólizas de salud</h2>
     <p class="muted" style="margin-bottom:12px">15 preguntas completamente nuevas de Tipos de Pólizas de Salud (HMO, PPO, EPO, POS, HDHP, HSA, FSA, HRA), aisladas del banco de 545 — pendientes de tu revisión humana final antes de pasar a examen.</p>
     <button class="btn" style="background:linear-gradient(135deg,#059669,#047857);color:#fff" onclick="startMode('killer_pilot',15)"><svg class="ic"><use href="#ic-target"/></svg>Probar las 15 (Killer Pilot)</button>
   </div>
 
   <div class="card" id="pk-exam">
-    <h2><svg class="ic"><use href="#ic-bolt"/></svg>Modo Examen Real</h2>
-    <p class="muted" style="margin-bottom:12px">Mezcla todos los temas como el Pearson VUE real</p>
+    <h2><svg class="ic"><use href="#ic-bolt"/></svg>Práctica mixta</h2>
+    <p class="muted" style="margin-bottom:12px">Combina preguntas de todas las áreas.</p>
     <button class="btn btn-blue" onclick="startMode('all',50)"><svg class="ic"><use href="#ic-bolt"/></svg>Examen rápido (50 preguntas)</button>
-    <button class="btn btn-purple" onclick="startMode('all',100)"><svg class="ic"><use href="#ic-trophy"/></svg>Examen completo (100 preguntas)</button>
+    <button class="btn btn-purple" onclick="startMode('all',100)"><svg class="ic"><use href="#ic-trophy"/></svg>Práctica extensa (100 preguntas)</button>
   </div>
 
   <div class="card" id="pk-areas">
@@ -914,6 +918,15 @@ function goHome(){
 // Render stats on initial page load
 renderStatsSummary();
 
+document.addEventListener("DOMContentLoaded", () => {
+  const status = document.getElementById("pk-runtime-bank-status");
+  const bank = document.getElementById("pk-bank-open");
+  if (bank) document.getElementById("stats-panel").append(bank);
+  if (status && window.PK_RUNTIME_VERIFICATION?.ok) {
+    document.getElementById("home").append(status);
+  }
+});
+
 // ===== Pantalla de inicio: melodía suave + animación al tocar =====
 (function(){
   var splash = document.getElementById('splash');
@@ -984,11 +997,15 @@ renderStatsSummary();
   startBtn.addEventListener('click', function(e){ e.stopPropagation(); comenzar(true); });
   // Tocar cualquier parte del splash también inicia con sonido (por si el botón no se ve)
   splash.addEventListener('click', function(){ comenzar(true); });
-  // Red de seguridad: si no se toca nada en 6s, entra solo (sin sonido, el navegador lo bloquea)
-  setTimeout(function(){ comenzar(false); }, 6000);
+  const introButton = document.getElementById("show-intro");
+  introButton.addEventListener("click", function(){
+    splash.hidden = false;
+    introButton.hidden = true;
+    startBtn.focus();
+  });
 })();
 </script>
-<script src="interaction-fx.js?v=20260810-1"></script>
-<script src="academia-i18n.js?v=20260901-1"></script>
+
+<script src="academia-i18n.js?v=20261214"></script>
 </body>
 </html>
